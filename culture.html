@@ -1,0 +1,459 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ثقافة الجزائر | وجهتي DZ</title>
+
+<style>
+:root{
+  --brown:#5b4030;
+  --brown-dark:#3f2b21;
+  --brown-light:#80634e;
+  --beige:#f3e9d8;
+  --beige-light:#fbf7ef;
+  --white:#fffdf8;
+  --text:#55483e;
+  --muted:#81766c;
+  --border:#e7d9c7;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Tahoma,Arial,sans-serif;
+  background:var(--beige-light);
+  color:var(--text);
+  line-height:1.9;
+}
+a{color:inherit}
+header{
+  background:var(--brown-dark);
+  color:var(--white);
+  padding:16px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+}
+.logo{font-size:24px;font-weight:bold}
+.logo span{color:#d9bd91}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{
+  color:var(--white);
+  text-decoration:none;
+  font-size:14px;
+}
+nav a:hover{color:#e4c99d}
+.hero{
+  min-height:390px;
+  display:flex;
+  align-items:center;
+  padding:60px 8%;
+  color:white;
+  background:
+    linear-gradient(90deg,rgba(35,23,16,.82),rgba(35,23,16,.25)),
+    url("https://commons.wikimedia.org/wiki/Special:FilePath/Photo%20de%20la%20Casbah%20d%27Alger%20en%20Algerie.jpg");
+  background-size:cover;
+  background-position:center;
+}
+.hero-content{max-width:720px}
+.hero .tag{
+  display:inline-block;
+  background:rgba(255,255,255,.16);
+  border:1px solid rgba(255,255,255,.35);
+  padding:5px 14px;
+  border-radius:30px;
+  font-size:13px;
+}
+.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.35;margin:18px 0}
+.hero p{font-size:17px;max-width:650px}
+.hero a{
+  display:inline-block;
+  margin-top:12px;
+  background:var(--beige);
+  color:var(--brown-dark);
+  text-decoration:none;
+  padding:10px 20px;
+  border-radius:7px;
+  font-weight:bold;
+}
+.container{width:min(1150px,90%);margin:auto}
+section{padding:65px 0}
+.section-heading{text-align:center;max-width:800px;margin:0 auto 32px}
+.section-heading .eyebrow{color:var(--brown-light);font-weight:bold}
+.section-heading h2{color:var(--brown-dark);font-size:clamp(25px,4vw,36px);margin:5px 0 10px}
+.section-heading p{margin:0;color:var(--muted)}
+.intro-box{
+  background:var(--white);
+  border:1px solid var(--border);
+  border-right:5px solid var(--brown-light);
+  padding:24px;
+  border-radius:12px;
+  margin-bottom:28px;
+}
+.cards{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:22px;
+}
+.card{
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:13px;
+  overflow:hidden;
+  box-shadow:0 5px 18px rgba(63,43,33,.06);
+}
+.card img{
+  display:block;
+  width:100%;
+  height:220px;
+  object-fit:cover;
+  background:#e7d9c7;
+}
+.card-body{padding:20px}
+.card h3{margin:0 0 8px;color:var(--brown-dark);font-size:20px}
+.card p{margin:0 0 12px}
+.card .small{font-size:14px;color:var(--muted)}
+.history-feature{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:28px;
+  align-items:center;
+  background:var(--beige);
+  padding:24px;
+  border-radius:15px;
+  margin-top:28px;
+}
+.history-feature img{
+  width:100%;height:300px;object-fit:cover;border-radius:10px;
+}
+.history-feature h3{color:var(--brown-dark);font-size:25px;margin-top:0}
+.timeline{border-right:3px solid #cbb394;padding-right:22px}
+.timeline-item{position:relative;margin:0 0 20px}
+.timeline-item:before{
+  content:"";position:absolute;right:-30px;top:10px;
+  width:13px;height:13px;border-radius:50%;background:var(--brown-light);
+}
+.timeline-item h3{margin:0;color:var(--brown-dark)}
+.timeline-item p{margin:4px 0 0}
+.quote{
+  background:var(--brown);
+  color:var(--white);
+  padding:30px;
+  border-radius:12px;
+  text-align:center;
+  font-size:19px;
+  margin-top:28px;
+}
+.quote span{display:block;font-size:14px;color:#e6d4b9;margin-top:8px}
+.regions{background:var(--beige)}
+.region-card{background:var(--white);padding:22px;border-radius:12px;border:1px solid var(--border)}
+.region-card h3{margin-top:0;color:var(--brown-dark)}
+footer{
+  background:var(--brown-dark);
+  color:#f7efe4;
+  padding:25px 7%;
+  text-align:center;
+  font-size:14px;
+}
+footer p{margin:4px}
+@media(max-width:850px){
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .history-feature{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  header{padding:15px 5%}
+  nav{gap:10px}
+  nav a{font-size:12px}
+  .hero{min-height:350px;padding:45px 6%}
+  .hero p{font-size:15px}
+  .container{width:92%}
+  section{padding:45px 0}
+  .cards{grid-template-columns:1fr}
+  .card img{height:210px}
+  .history-feature{padding:15px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">وجهتي <span>DZ</span></div>
+  <nav>
+    <a href="index.html" data-ar="الرئيسية" data-fr="Accueil" data-en="Home">الرئيسية</a>
+    <a href="#history" data-ar="تاريخ الجزائر" data-fr="Histoire" data-en="History">تاريخ الجزائر</a>
+    <a href="#traditions" data-ar="العادات والتقاليد" data-fr="Traditions" data-en="Traditions">العادات والتقاليد</a>
+    <a href="#crafts" data-ar="الحرف" data-fr="Artisanat" data-en="Crafts">الحرف</a>
+    <a href="#food" data-ar="المطبخ" data-fr="Cuisine" data-en="Cuisine">المطبخ</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-content">
+    <span class="tag" data-ar="تراث وهوية وذاكرة" data-fr="Patrimoine, identité et mémoire" data-en="Heritage, identity and memory">تراث وهوية وذاكرة</span>
+    <h1 data-ar="الجزائر… حكاية شعب وحضارة" data-fr="L’Algérie… l’histoire d’un peuple et d’une civilisation" data-en="Algeria… the story of a people and a civilization">الجزائر… حكاية شعب وحضارة</h1>
+    <p data-ar="من آثار الحضارات القديمة إلى ذاكرة الثورة التحريرية، ومن تنوّع الألبسة والأهازيج إلى أصالة المطبخ والحرف اليدوية؛ الثقافة الجزائرية إرث حيّ تتناقله الأجيال." data-fr="Des civilisations anciennes à la mémoire de la Révolution, des vêtements traditionnels à la cuisine et à l’artisanat, la culture algérienne est un héritage vivant transmis entre générations." data-en="From ancient civilizations to the memory of the liberation struggle, from traditional clothing to food and crafts, Algerian culture is a living heritage passed between generations.">من آثار الحضارات القديمة إلى ذاكرة الثورة التحريرية، ومن تنوّع الألبسة والأهازيج إلى أصالة المطبخ والحرف اليدوية؛ الثقافة الجزائرية إرث حيّ تتناقله الأجيال.</p>
+    <a href="#history" data-ar="اكتشف الحكاية" data-fr="Découvrir l’histoire" data-en="Discover the story">اكتشف الحكاية</a>
+  </div>
+</section>
+
+<section id="intro">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow" data-ar="ثقافة متعددة الجذور" data-fr="Une culture aux multiples racines" data-en="A culture with many roots">ثقافة متعددة الجذور</div>
+      <h2 data-ar="ثقافة الجزائر: تنوّع يجمعه الانتماء" data-fr="La culture algérienne : une diversité unie par l’appartenance" data-en="Algerian culture: diversity united by belonging">ثقافة الجزائر: تنوّع يجمعه الانتماء</h2>
+      <p data-ar="الثقافة ليست لباسًا أو أكلة فقط؛ إنها الذاكرة واللغة والفن وطريقة استقبال الضيف ونقل المعرفة." data-fr="La culture ne se limite ni aux vêtements ni aux plats : elle comprend la mémoire, les langues, l’art, l’hospitalité et la transmission du savoir." data-en="Culture is more than clothing or food: it includes memory, languages, art, hospitality and the passing on of knowledge.">الثقافة ليست لباسًا أو أكلة فقط؛ إنها الذاكرة واللغة والفن وطريقة استقبال الضيف ونقل المعرفة.</p>
+    </div>
+    <div class="intro-box">
+      <p data-ar="تقع الجزائر في ملتقى البحر الأبيض المتوسط وإفريقيا والصحراء، لذلك تشكّلت هويتها عبر تفاعل طويل بين الأمازيغ والعرب وغيرهم من الشعوب والحضارات التي مرّت بالمنطقة. العربية والأمازيغية لغتان رسميتان، وتظهر روافد الهوية في الموسيقى والعمارة والأمثال والاحتفالات والأطعمة من منطقة إلى أخرى.
+هذا التنوع لا يعني وجود ثقافة واحدة متطابقة في كل البلاد، بل يعني ثراءً محليًا يجمعه تاريخ وانتماء مشترك." data-fr="Située entre la Méditerranée, l’Afrique et le Sahara, l’Algérie a construit son identité au fil des échanges entre les Amazighs, les Arabes et les civilisations qui ont traversé la région. L’arabe et le tamazight sont les langues officielles. Les traditions varient d’une région à l’autre, tout en partageant une mémoire et un sentiment d’appartenance." data-en="At the crossroads of the Mediterranean, Africa and the Sahara, Algeria’s identity developed through long interaction among Amazigh, Arab and other peoples and civilizations. Arabic and Tamazight are official languages. Traditions vary by region, while sharing a common history and sense of belonging.">تقع الجزائر في ملتقى البحر الأبيض المتوسط وإفريقيا والصحراء، لذلك تشكّلت هويتها عبر تفاعل طويل بين الأمازيغ والعرب وغيرهم من الشعوب والحضارات التي مرّت بالمنطقة. العربية والأمازيغية لغتان رسميتان، وتظهر روافد الهوية في الموسيقى والعمارة والأمثال والاحتفالات والأطعمة من منطقة إلى أخرى. هذا التنوع لا يعني وجود ثقافة واحدة متطابقة في كل البلاد، بل يعني ثراءً محليًا يجمعه تاريخ وانتماء مشترك.</p>
+    </div>
+  </div>
+</section>
+
+<section id="history">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow" data-ar="ذاكرة المكان" data-fr="Mémoire des lieux" data-en="Memory of the land">ذاكرة المكان</div>
+      <h2 data-ar="محطات من تاريخ الجزائر" data-fr="Quelques étapes de l’histoire algérienne" data-en="Milestones in Algerian history">محطات من تاريخ الجزائر</h2>
+      <p data-ar="تاريخ طويل ترك آثاره في المدن واللغة والعمارة والذاكرة الجماعية." data-fr="Une longue histoire qui a marqué les villes, les langues, l’architecture et la mémoire collective." data-en="A long history that shaped cities, languages, architecture and collective memory.">تاريخ طويل ترك آثاره في المدن واللغة والعمارة والذاكرة الجماعية.</p>
+    </div>
+
+    <div class="cards">
+      <article class="card">
+        <img src="images/prehistory.jpg" alt="رسوم صخرية من الصحراء الجزائرية">
+        <div class="card-body">
+          <h3 data-ar="ما قبل التاريخ" data-fr="La préhistoire" data-en="Prehistory">ما قبل التاريخ</h3>
+          <p data-ar="تحتفظ الصحراء الجزائرية، خاصة طاسيلي ناجر، برسوم ونقوش صخرية توثّق حياة الإنسان القديم والحيوانات والبيئة التي تغيّرت عبر آلاف السنين. وهي شاهد على قِدم الاستيطان البشري في المنطقة." data-fr="Le Sahara algérien, notamment le Tassili n’Ajjer, conserve des peintures et gravures rupestres témoignant de la vie humaine ancienne, des animaux et des changements du paysage au fil des millénaires." data-en="The Algerian Sahara, especially Tassili n’Ajjer, preserves rock art depicting ancient human life, animals and landscapes that changed over thousands of years.">تحتفظ الصحراء الجزائرية، خاصة طاسيلي ناجر، برسوم ونقوش صخرية توثّق حياة الإنسان القديم والحيوانات والبيئة التي تغيّرت عبر آلاف السنين. وهي شاهد على قِدم الاستيطان البشري في المنطقة.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="images/tari.jpg" alt="آثار رومانية في الجزائر" >
+        <div class="card-body">
+          <h3 data-ar="نوميديا والحضارات القديمة" data-fr="La Numidie et les civilisations anciennes" data-en="Numidia and ancient civilizations">نوميديا والحضارات القديمة</h3>
+          <p data-ar="عرفت المنطقة ممالك أمازيغية بارزة، منها نوميديا، وارتبط اسم ماسينيسا ويوغرطة بتاريخها. كما ترك الوجود الفينيقي والروماني آثارًا ومدنًا ومواقع أثرية، مثل جميلة وتيمقاد، ما زالت تروي جانبًا من تاريخ البلاد." data-fr="La région a connu des royaumes amazighs, dont la Numidie, associée à Massinissa et Jugurtha. Les présences phénicienne et romaine ont aussi laissé des villes et des sites comme Djemila et Timgad." data-en="The region saw Amazigh kingdoms, including Numidia, associated with Massinissa and Jugurtha.
+Phoenician and Roman presence also left cities and archaeological sites such as Djemila and Timgad.">عرفت المنطقة ممالك أمازيغية بارزة، منها نوميديا، وارتبط اسم ماسينيسا ويوغرطة بتاريخها. كما ترك الوجود الفينيقي والروماني آثارًا ومدنًا ومواقع أثرية، مثل جميلة وتيمقاد، ما زالت تروي جانبًا من تاريخ البلاد.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="images/isla.jpg" alt="العمارة الإسلامية في تلمسان" >
+        <div class="card-body">
+          <h3 data-ar="العصور الإسلامية" data-fr="Les périodes islamiques" data-en="The Islamic periods">العصور الإسلامية</h3>
+          <p data-ar="منذ القرن السابع الميلادي، انتشر الإسلام واللغة العربية تدريجيًا، وظهرت دول ومدن ومراكز علمية وتجارية. وتطورت أنماط معمارية وفنون في تلمسان والجزائر وقسنطينة وغيرها، مع استمرار روافد أمازيغية محلية." data-fr="À partir du VIIe siècle, l’islam et la langue arabe se sont diffusés progressivement. Des dynasties, villes, centres de savoir et de commerce se sont développés, avec des traditions amazighes locales toujours présentes." data-en="From the 7th century onward, Islam and Arabic spread gradually. Dynasties, cities and centers of learning and trade developed alongside enduring local Amazigh traditions.">منذ القرن السابع الميلادي، انتشر الإسلام واللغة العربية تدريجيًا، وظهرت دول ومدن ومراكز علمية وتجارية. وتطورت أنماط معمارية وفنون في تلمسان والجزائر وقسنطينة وغيرها، مع استمرار روافد أمازيغية محلية.</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="history-feature">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Conqu%C3%AAte%20d%27Alger%20par%20le%20g%C3%A9n%C3%A9ral%20de%20Bourmont%2C%205%20juillet%201830%2C%20ND4611.jpg" alt="لوحة تاريخية عن احتلال الجزائر سنة 1830" loading="lazy">
+      <div>
+        <h3 data-ar="الاحتلال الفرنسي والمقاومة" data-fr="La colonisation française et la résistance" data-en="French colonization and resistance">الاحتلال الفرنسي والمقاومة</h3>
+        <p data-ar="بدأ الاحتلال الفرنسي سنة 1830، ثم توسّع تدريجيًا في البلاد. واجه الجزائريون الاحتلال بمقاومات متعددة، من بينها مقاومة الأمير عبد القادر في الغرب، ومقاومة أحمد باي في الشرق، ومقاومات شعبية أخرى. خلّفت الحقبة الاستعمارية آثارًا عميقة من مصادرة الأراضي وتغيير البنية الاجتماعية والسياسية، كما شهدت مقاومة ثقافية حافظت على اللغة والدين والعادات." data-fr="L’occupation française commence en 1830 et s’étend progressivement. Les Algériens lui opposent plusieurs résistances, dont celles de l’Émir Abdelkader et d’Ahmed Bey. La colonisation transforme profondément la société et les terres, tandis que des formes de résistance culturelle préservent langues, pratiques et mémoire." data-en="French occupation began in 1830 and expanded gradually. Algerians resisted in many ways, including the struggles led by Emir Abdelkader and Ahmed Bey. Colonization profoundly affected land and society, while cultural resistance helped preserve language, faith, customs and memory.">بدأ الاحتلال الفرنسي سنة 1830، ثم توسّع تدريجيًا في البلاد. واجه الجزائريون الاحتلال بمقاومات متعددة، من بينها مقاومة الأمير عبد القادر في الغرب، ومقاومة أحمد باي في الشرق، ومقاومات شعبية أخرى. خلّفت الحقبة الاستعمارية آثارًا عميقة من مصادرة الأراضي وتغيير البنية الاجتماعية والسياسية، كما شهدت مقاومة ثقافية حافظت على اللغة والدين والعادات.</p>
+      </div>
+    </div>
+
+    <div class="history-feature">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ind%C3%A9pendance%20day-Algeria.jpg" alt="صورة تاريخية مرتبطة باستقلال الجزائر" loading="lazy">
+      <div>
+        <h3 data-ar="الثورة التحريرية والاستقلال" data-fr="La Révolution et l’indépendance" data-en="The liberation struggle and independence">الثورة التحريرية والاستقلال</h3>
+        <p data-ar="اندلعت الثورة التحريرية في 1 نوفمبر 1954، بعد مسار طويل من النضال السياسي والشعبي. استمرت الحرب إلى غاية 1962، وشهدت تضحيات كبيرة ومعاناة واسعة. جاءت اتفاقيات إيفيان في مارس 1962، ثم أُعلن استقلال الجزائر في 5 يوليو 1962.
+تمثّل هذه المرحلة جزءًا أساسيًا من الذاكرة الوطنية، وتُخلَّد سنويًا في مناسبات وطنية ومواقع تذكارية." data-fr="La Révolution commence le 1er novembre 1954, après un long parcours de lutte politique et populaire. La guerre se poursuit jusqu’en 1962. Les accords d’Évian sont signés en mars 1962, puis l’indépendance est proclamée le 5 juillet 1962. Cette période occupe une place centrale dans la mémoire nationale." data-en="The liberation struggle began on 1 November 1954 after years of political and popular resistance. The war continued until 1962. The Évian Accords were signed in March 1962, and independence was proclaimed on 5 July 1962. This period remains central to national memory.">اندلعت الثورة التحريرية في 1 نوفمبر 1954، بعد مسار طويل من النضال السياسي والشعبي. استمرت الحرب إلى غاية 1962، وشهدت تضحيات كبيرة ومعاناة واسعة. جاءت اتفاقيات إيفيان في مارس 1962، ثم أُعلن استقلال الجزائر في 5 يوليو 1962. تمثّل هذه المرحلة جزءًا أساسيًا من الذاكرة الوطنية، وتُخلَّد سنويًا في مناسبات وطنية ومواقع تذكارية.</p>
+      </div>
+    </div>
+
+    <div class="quote">
+      <div data-ar="«تاريخ الجزائر ليس تواريخًا فقط؛ إنه ذاكرة الناس، ومدنهم، وأغانيهم، وإصرارهم على الحياة والحرية.»" data-fr="«L’histoire de l’Algérie n’est pas faite que de dates : elle vit dans la mémoire des gens, leurs villes, leurs chants et leur aspiration à la liberté.»" data-en="“Algeria’s history is more than dates: it lives in people’s memories, cities, songs and enduring aspiration for freedom.”">«تاريخ الجزائر ليس تواريخًا فقط؛ إنه ذاكرة الناس، ومدنهم، وأغانيهم، وإصرارهم على الحياة والحرية.»</div>
+      <span data-ar="ذاكرة وهوية" data-fr="Mémoire et identité" data-en="Memory and identity">ذاكرة وهوية</span>
+    </div>
+  </div>
+</section>
+
+<section id="traditions">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow" data-ar="الحياة اليومية والاحتفال" data-fr="Vie quotidienne et célébrations" data-en="Daily life and celebrations">الحياة اليومية والاحتفال</div>
+      <h2 data-ar="العادات والتقاليد الجزائرية" data-fr="Les coutumes et traditions algériennes" data-en="Algerian customs and traditions">العادات والتقاليد الجزائرية</h2>
+      <p data-ar="تختلف التفاصيل من منطقة لأخرى، لكن قيم الضيافة والتعاون وصلة الرحم حاضرة في كثير من الممارسات." data-fr="Les pratiques varient selon les régions, mais l’hospitalité, l’entraide et les liens familiaux restent importants." data-en="Practices vary by region, while hospitality, mutual aid and family ties remain important.">تختلف التفاصيل من منطقة لأخرى، لكن قيم الضيافة والتعاون وصلة الرحم حاضرة في كثير من الممارسات.</p>
+    </div>
+
+    <div class="cards">
+      <article class="card">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Sebiba%202015%20Algeria.jpg" alt="احتفال السبِيبة في جانت" loading="lazy">
+        <div class="card-body">
+          <h3 data-ar="السبِيبة في جانت" data-fr="La Sebeïba à Djanet" data-en="Sebiba in Djanet">السبِيبة في جانت</h3>
+          <p data-ar="احتفال تراثي في جانت بمنطقة الطاسيلي، يجمع الرقصات الجماعية والأزياء التقليدية والإيقاع الموسيقي. يرتبط بموروث محلي وذاكرة جماعية، ويُعد مناسبة للتلاقي وتجديد الروابط بين أفراد المجتمع." data-fr="Célébration patrimoniale de Djanet, au Tassili, réunissant danses collectives, costumes traditionnels et rythmes musicaux. Elle transmet une mémoire locale et renforce les liens communautaires." data-en="A heritage celebration in Djanet, in the Tassili region, bringing together group dances, traditional dress and music. It carries local memory and strengthens community bonds.">احتفال تراثي في جانت بمنطقة الطاسيلي، يجمع الرقصات الجماعية والأزياء التقليدية والإيقاع الموسيقي. يرتبط بموروث محلي وذاكرة جماعية، ويُعد مناسبة للتلاقي وتجديد الروابط بين أفراد المجتمع.</p>
+        </div>
+      </article>
+
+      <article class="card">
+<img src="https://commons.wikimedia.org/wiki/Special:FilePath/Algerian%20customs%20and%20traditions.jpg" alt="مظاهر من العادات الجزائرية" loading="lazy">
+        <div class="card-body">
+          <h3 data-ar="الضيافة ولمّة العائلة" data-fr="L’hospitalité et les réunions familiales" data-en="Hospitality and family gatherings">الضيافة ولمّة العائلة</h3>
+          <p data-ar="استقبال الضيف بالقهوة أو الشاي والحلوى، وتقديم الطعام ومشاركة الجيران في المناسبات، من صور الكرم المعروفة. وتبقى الزيارات العائلية وصلة الرحم عنصرًا مهمًا في الأعياد والأفراح وحتى في الأيام العادية." data-fr="Offrir café, thé ou pâtisseries, partager un repas et accueillir les voisins sont des gestes d’hospitalité. Les visites familiales gardent une place importante pendant les fêtes et au quotidien." data-en="Offering coffee, tea or sweets, sharing meals and welcoming neighbors are familiar gestures of hospitality. Family visits remain important during celebrations and everyday life.">استقبال الضيف بالقهوة أو الشاي والحلوى، وتقديم الطعام ومشاركة الجيران في المناسبات، من صور الكرم المعروفة. وتبقى الزيارات العائلية وصلة الرحم عنصرًا مهمًا في الأعياد والأفراح وحتى في الأيام العادية.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Fantasia%2C%20jeu%20%C3%A9questre%20traditionnel%20Alg%C3%A9rien.jpg" alt="الفانتازيا الجزائرية" loading="lazy">
+        <div class="card-body">
+          <h3 data-ar="الفانتازيا والفروسية" data-fr="La fantasia et l’équitation traditionnelle" data-en="Fantasia and traditional horsemanship">الفانتازيا والفروسية</h3>
+          <p data-ar="تُقام عروض الفانتازيا في بعض المناسبات والمهرجانات، ويشارك فيها فرسان بلباس تقليدي على ظهور الخيل. وهي عرض تراثي يستحضر مهارات الفروسية والاحتفال الجماعي، وتختلف أشكاله حسب المناطق." data-fr="Lors de certaines fêtes et festivals, des cavaliers en tenue traditionnelle présentent des démonstrations équestres. La fantasia évoque les traditions de la cavalerie et la célébration collective." data-en="At some festivals and celebrations, riders in traditional dress perform equestrian displays. Fantasia evokes horsemanship traditions and collective celebration.">تُقام عروض الفانتازيا في بعض المناسبات والمهرجانات، ويشارك فيها فرسان بلباس تقليدي على ظهور الخيل. وهي عرض تراثي يستحضر مهارات الفروسية والاحتفال الجماعي، وتختلف أشكاله حسب المناطق.</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="history-feature">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Algerian%20men%27s%20traditional%20clothing.jpg" alt="لباس تقليدي جزائري" loading="lazy">
+      <div>
+        <h3 data-ar="اللباس التقليدي: هوية تُلبس" data-fr="Le vêtement traditionnel : une identité portée" data-en="Traditional dress: identity you can wear">اللباس التقليدي: هوية تُلبس</h3>
+        <p data-ar="تتنوع الألبسة الجزائرية حسب المنطقة والمناسبة. من بينها الكاراكو والقفطان في بعض المناسبات، والبرنوس والقشابية في مناطق مختلفة، واللباس القبائلي والشاوي والنايلي والتارقي. تحمل الأقمشة والتطريز والحلي ألوانًا ورموزًا محلية، وتنتقل مهارات خياطتها وتزيينها بين الأجيال." data-fr="Les vêtements varient selon les régions et les occasions : karakou, caftan, burnous, kachabia, tenues kabyles, chaouies, nailies ou targuies. Tissus, broderies et bijoux portent des signes locaux, et les savoir-faire se transmettent entre générations." data-en="Clothing varies by region and occasion: karakou, caftan, burnous, kachabia, and Kabyle, Chaoui, Naili or Tuareg attire. Fabrics, embroidery and jewelry carry local meanings, while making techniques pass between generations.">تتنوع الألبسة الجزائرية حسب المنطقة والمناسبة. من بينها الكاراكو والقفطان في بعض المناسبات، والبرنوس والقشابية في مناطق مختلفة، واللباس القبائلي والشاوي والنايلي والتارقي. تحمل الأقمشة والتطريز والحلي ألوانًا ورموزًا محلية، وتنتقل مهارات خياطتها وتزيينها بين الأجيال.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="crafts">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow" data-ar="مهارة تتوارثها الأيدي" data-fr="Un savoir-faire transmis par les mains" data-en="Skills passed from hand to hand">مهارة تتوارثها الأيدي</div>
+      <h2 data-ar="الحرف والصناعات التقليدية" data-fr="L’artisanat et les métiers traditionnels" data-en="Crafts and traditional trades">الحرف والصناعات التقليدية</h2>
+      <p data-ar="الحرفة ليست منتجًا فقط؛ إنها معرفة بالمواد والأدوات والزخارف، وصبر وخبرة تتكوّن عبر سنوات." data-fr="L’artisanat n’est pas seulement un objet : c’est une connaissance des matériaux, des outils et des motifs, acquise au fil des années." data-en="A craft is more than an object: it is knowledge of materials, tools and patterns built over years.">الحرفة ليست منتجًا فقط؛ إنها معرفة بالمواد والأدوات والزخارف، وصبر وخبرة تتكوّن عبر سنوات.</p>
+    </div>
+
+    <div class="cards">
+      <article class="card">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/20180417%20102457%20HDR%20Algerian%20handicrafts.jpg" alt="منتجات حرفية جزائرية" loading="lazy">
+        <div class="card-body">
+          <h3 data-ar="الفخار والخزف" data-fr="La poterie et la céramique" data-en="Pottery and ceramics">الفخار والخزف</h3>
+          <p data-ar="يُشكّل الحرفيون الطين إلى أوانٍ وأطباق وزخارف، ثم يجففونه ويُحرقونه ويزيّنونه. وتختلف الأشكال والرسوم حسب المناطق، وقد تحمل بعض الزخارف دلالات مرتبطة بالطبيعة والحياة اليومية." data-fr="Les artisans façonnent l’argile en récipients, plats et objets décoratifs, puis la sèchent, la cuisent et la décorent. Les formes et motifs varient selon les régions." data-en="Artisans shape clay into vessels, plates and decorative objects, then dry, fire and decorate them. Forms and patterns vary across regions.">يُشكّل الحرفيون الطين إلى أوانٍ وأطباق وزخارف، ثم يجففونه ويُحرقونه ويزيّنونه. وتختلف الأشكال والرسوم حسب المناطق، وقد تحمل بعض الزخارف دلالات مرتبطة بالطبيعة والحياة اليومية.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Bijoux%20Kabyles%20%D8%AD%D9%84%D9%8A%20%D8%A7%D9%85%D8%A7%D8%B2%D9%8A%D8%BA%D9%8A%D8%A9.jpg" alt="حلي أمازيغية تقليدية" loading="lazy">
+        <div class="card-body">
+          <h3 data-ar="الحلي وصياغة المعادن" data-fr="Les bijoux et le travail des métaux" data-en="Jewelry and metalwork">الحلي وصياغة المعادن</h3>
+          <p data-ar="تشتهر مناطق جزائرية بصناعة الحلي الفضية والمزخرفة، ومنها الحلي القبائلية والتارقية. تحتاج هذه الحرفة إلى دقة في النقش والتشكيل، وتُستعمل القطع في الزينة والمناسبات، كما تُعد جزءًا من الذاكرة العائلية." data-fr="Plusieurs régions sont connues pour leurs bijoux en argent et leurs ornements, notamment kabyles et touaregs. Le travail demande précision et maîtrise du décor; les pièces accompagnent les fêtes et la mémoire familiale." data-en="Several regions are known for silver jewelry and ornamentation, including Kabyle and Tuareg styles. The craft requires precise engraving and shaping; pieces are worn at celebrations and preserved as family heritage.">تشتهر مناطق جزائرية بصناعة الحلي الفضية والمزخرفة، ومنها الحلي القبائلية والتارقية. تحتاج هذه الحرفة إلى دقة في النقش والتشكيل، وتُستعمل القطع في الزينة والمناسبات، كما تُعد جزءًا من الذاكرة العائلية.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/CarpetmakingAlgiers1899.jpg" alt="نسج الزرابي" loading="lazy">
+        <div class="card-body">
+          <h3 data-ar="النسيج والزرابي" data-fr="Le tissage et les tapis" data-en="Weaving and carpets">النسيج والزرابي</h3>
+          <p data-ar="تُنسج الزرابي والأغطية من الصوف أو مواد أخرى، وتختلف ألوانها ورسومها من منطقة لأخرى. وقد ترتبط بعض الأنماط بالمحيط المحلي أو بالمناسبات، وتجمع عملية النسج بين المهارة العملية والذوق الفني." data-fr="Les tapis et couvertures sont tissés en laine ou avec d’autres matières.
+Les couleurs et motifs changent selon les régions et reflètent parfois l’environnement local ou les occasions." data-en="Carpets and blankets are woven from wool and other materials. Their colors and motifs vary by region and may reflect local surroundings or celebrations.">تُنسج الزرابي والأغطية من الصوف أو مواد أخرى، وتختلف ألوانها ورسومها من منطقة لأخرى. وقد ترتبط بعض الأنماط بالمحيط المحلي أو بالمناسبات، وتجمع عملية النسج بين المهارة العملية والذوق الفني.</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="intro-box" style="margin-top:25px">
+      <h3 data-ar="حرف أخرى تستحق الاكتشاف" data-fr="D’autres métiers à découvrir" data-en="More crafts to discover">حرف أخرى تستحق الاكتشاف</h3>
+      <p data-ar="منها التطريز وصناعة الجلود والنقش على النحاس والخشب وصناعة السلال. وتساهم هذه الحرف في حفظ المعرفة المحلية وتوفير فرص عمل، كما تمنح الزائر فرصة للتعرف على الحرفة من خلال مشاهدة الصانع وهو يعمل." data-fr="La broderie, le travail du cuir, la gravure sur cuivre et sur bois ainsi que la vannerie font aussi partie du patrimoine. Ces métiers préservent les savoir-faire et permettent de découvrir le travail des artisans." data-en="Embroidery, leatherwork, copper and wood engraving, and basketry are also part of the heritage. These crafts preserve local skills and let visitors discover artisans at work.">منها التطريز وصناعة الجلود والنقش على النحاس والخشب وصناعة السلال. وتساهم هذه الحرف في حفظ المعرفة المحلية وتوفير فرص عمل، كما تمنح الزائر فرصة للتعرف على الحرفة من خلال مشاهدة الصانع وهو يعمل.</p>
+    </div>
+  </div>
+</section>
+
+<section id="food">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow" data-ar="المائدة جزء من الذاكرة" data-fr="La table, une part de la mémoire" data-en="Food is part of memory">المائدة جزء من الذاكرة</div>
+      <h2 data-ar="المطبخ الجزائري: نكهات المناطق" data-fr="La cuisine algérienne : les saveurs des régions" data-en="Algerian cuisine: flavors of the regions">المطبخ الجزائري: نكهات المناطق</h2>
+      <p data-ar="تختلف الأطباق حسب المناخ والمنتجات المحلية والمناسبات، وتبقى المائدة مساحة للّمة والمشاركة." data-fr="Les plats varient selon le climat, les produits locaux et les occasions. La table reste un lieu de partage." data-en="Dishes vary with climate, local produce and occasions. The table remains a place for gathering and sharing.">تختلف الأطباق حسب المناخ والمنتجات المحلية والمناسبات، وتبقى المائدة مساحة للّمة والمشاركة.</p>
+    </div>
+
+    <div class="cards">
+      <article class="card">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Liat%20Portal%20for%20Foodie%20Disorder%20-%20Algerian%20couscous%20with%20vegetable%20soup%20and%20chicken.jpg" alt="كسكس جزائري بالخضر" loading="lazy">
+        <div class="card-body">
+          <h3 data-ar="الكسكس" data-fr="Le couscous" data-en="Couscous">الكسكس</h3>
+          <p data-ar="من أشهر أطباق الجزائر، ويُحضّر بطرق متعددة حسب المناطق والمناسبات. قد يُقدّم بالخضر والمرق واللحم أو بتركيبات أخرى، وغالبًا ما يرتبط بالجمعة واللقاءات العائلية والاحتفالات." data-fr="Parmi les plats les plus connus d’Algérie, le couscous se prépare de différentes façons selon les régions et les occasions. Il accompagne souvent les repas familiaux et les célébrations." data-en="One of Algeria’s best-known dishes, couscous is prepared in many regional and festive variations. It is often served at family gatherings and celebrations.">من أشهر أطباق الجزائر، ويُحضّر بطرق متعددة حسب المناطق والمناسبات. قد يُقدّم بالخضر والمرق واللحم أو بتركيبات أخرى، وغالبًا ما يرتبط بالجمعة واللقاءات العائلية والاحتفالات.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Rechtaalgeroise.jpg" alt="الرشتة الجزائرية" loading="lazy">
+        <div class="card-body">
+<h3 data-ar="الرشتة وأطباق المدن" data-fr="La rechta et les plats des villes" data-en="Rechta and city dishes">الرشتة وأطباق المدن</h3>
+          <p data-ar="تُعرف الرشتة خصوصًا في الجزائر العاصمة، وتُحضّر بعجائن رقيقة مع مرق أبيض وخضر. وتشتهر مناطق أخرى بأطباق مثل الشخشوخة، الشخشوخة البسكرية، التريدة، المثوم والحريرة، ولكل طبق طريقته ومناسباته." data-fr="La rechta est particulièrement associée à Alger. D’autres régions proposent la chakhchoukha, la trida, le mtewem ou la harira, avec des recettes et des occasions propres à chaque plat." data-en="Rechta is especially associated with Algiers. Other regions are known for chakhchoukha, trida, mtewem and harira, each with its own recipe and occasions.">تُعرف الرشتة خصوصًا في الجزائر العاصمة، وتُحضّر بعجائن رقيقة مع مرق أبيض وخضر. وتشتهر مناطق أخرى بأطباق مثل الشخشوخة، الشخشوخة البسكرية، التريدة، المثوم والحريرة، ولكل طبق طريقته ومناسباته.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="images/hla.jpg" alt="طبق لحم لحلو" >
+        <div class="card-body">
+          <h3 data-ar="الحلويات والمناسبات" data-fr="Les douceurs et les fêtes" data-en="Sweets and celebrations">الحلويات والمناسبات</h3>
+          <p data-ar="تُحضّر حلويات مثل المقروط، البقلاوة، الغريبية، قلب اللوز والطمينة في الأعياد والأعراس والزيارات. وتختلف المكوّنات والأشكال بين المناطق، كما تتوارث العائلات وصفات خاصة بها." data-fr="Makroud, baklawa, ghribia, qalb el louz et tamina sont préparés lors des fêtes, mariages et visites. Les recettes varient selon les régions et les familles." data-en="Makroud, baklawa, ghribia, qalb el louz and tamina are prepared for holidays, weddings and visits. Recipes vary by region and family.">تُحضّر حلويات مثل المقروط، البقلاوة، الغريبية، قلب اللوز والطمينة في الأعياد والأعراس والزيارات. وتختلف المكوّنات والأشكال بين المناطق، كما تتوارث العائلات وصفات خاصة بها.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="regions" class="regions">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow" data-ar="منطقة… ونكهة خاصة" data-fr="Chaque région, sa singularité" data-en="Every region has its character">منطقة… ونكهة خاصة</div>
+      <h2 data-ar="ملامح ثقافية من مناطق الجزائر" data-fr="Quelques expressions culturelles des régions" data-en="Cultural expressions across Algeria">ملامح ثقافية من مناطق الجزائر</h2>
+      <p data-ar="هذه أمثلة فقط؛ داخل كل منطقة تنوّع محلي كبير، ولا تختصر ثقافة أي منطقة في عادة واحدة." data-fr="Ce ne sont que des exemples : chaque région possède une grande diversité locale et ne se résume pas à une seule tradition." data-en="These are only examples: each region has rich local diversity and cannot be reduced to one tradition.">هذه أمثلة فقط؛ داخل كل منطقة تنوّع محلي كبير، ولا تختصر ثقافة أي منطقة في عادة واحدة.</p>
+    </div>
+
+    <div class="cards">
+      <article class="region-card">
+        <h3 data-ar="الجزائر العاصمة والوسط" data-fr="Alger et le centre" data-en="Algiers and the center">الجزائر العاصمة والوسط</h3>
+        <p data-ar="تظهر في العمارة العتيقة والموسيقى الأندلسية والحوزي والأطباق الحضرية، إلى جانب تأثيرات ثقافية متعددة تشكّلت عبر تاريخ المدينة." data-fr="On y retrouve l’architecture ancienne, la musique andalouse et le haouzi, ainsi qu’une cuisine urbaine marquée par l’histoire de la ville." data-en="The region features historic architecture, Andalusian and haouzi music, and urban cuisine shaped by the city’s history.">تظهر في العمارة العتيقة والموسيقى الأندلسية والحوزي والأطباق الحضرية، إلى جانب تأثيرات ثقافية متعددة تشكّلت عبر تاريخ المدينة.</p>
+      </article>
+      <article class="region-card">
+        <h3 data-ar="القبائل" data-fr="La Kabylie" data-en="Kabylie">القبائل</h3>
+<p data-ar="تشتهر بتنوعها اللغوي والفني، وبالحلي والفخار والنسيج والأغاني الجماعية. وتبقى القرى والجبال والمناسبات الاجتماعية فضاءات مهمة لنقل العادات والمعارف." data-fr="La région est connue pour sa diversité linguistique et artistique, ses bijoux, sa poterie, son tissage et ses chants collectifs." data-en="The region is known for its linguistic and artistic diversity, jewelry, pottery, weaving and group songs.">تشتهر بتنوعها اللغوي والفني، وبالحلي والفخار والنسيج والأغاني الجماعية. وتبقى القرى والجبال والمناسبات الاجتماعية فضاءات مهمة لنقل العادات والمعارف.</p>
+      </article>
+      <article class="region-card">
+        <h3 data-ar="الأوراس والشرق" data-fr="Les Aurès et l’Est" data-en="The Aurès and the East">الأوراس والشرق</h3>
+        <p data-ar="تضم المنطقة موروثًا شاويًا غنيًا في الموسيقى واللباس والعادات، كما تتميز مدن الشرق بتنوع أطباقها وأسواقها وحرفها التقليدية." data-fr="La région possède un riche patrimoine chaoui en musique, vêtements et coutumes. Les villes de l’Est se distinguent aussi par leurs plats, marchés et métiers artisanaux." data-en="The region has a rich Chaoui heritage in music, clothing and customs. Eastern cities are also known for their dishes, markets and crafts.">تضم المنطقة موروثًا شاويًا غنيًا في الموسيقى واللباس والعادات، كما تتميز مدن الشرق بتنوع أطباقها وأسواقها وحرفها التقليدية.</p>
+      </article>
+      <article class="region-card">
+        <h3 data-ar="الصحراء الجزائرية" data-fr="Le Sahara algérien" data-en="The Algerian Sahara">الصحراء الجزائرية</h3>
+        <p data-ar="تتنوّع ثقافات الصحراء بين مناطقها ومجتمعاتها، وتظهر في الموسيقى واللباس والحرف وأساليب الضيافة. وتُعد السبِيبة في جانت مثالًا على احتفال تراثي حيّ." data-fr="Les cultures sahariennes varient selon les régions et les communautés. Elles s’expriment dans la musique, les vêtements, l’artisanat et l’hospitalité. La Sebeïba de Djanet en est un exemple vivant." data-en="Saharan cultures vary across regions and communities, expressed through music, clothing, crafts and hospitality. The Sebiba celebration in Djanet is one living example.">تتنوّع ثقافات الصحراء بين مناطقها ومجتمعاتها، وتظهر في الموسيقى واللباس والحرف وأساليب الضيافة. وتُعد السبِيبة في جانت مثالًا على احتفال تراثي حيّ.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="legacy">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow" data-ar="تراث مستمر" data-fr="Un patrimoine vivant" data-en="A living heritage">تراث مستمر</div>
+      <h2 data-ar="الثقافة الجزائرية اليوم" data-fr="La culture algérienne aujourd’hui" data-en="Algerian culture today">الثقافة الجزائرية اليوم</h2>
+    </div>
+    <div class="intro-box">
+      <p data-ar="الثقافة الجزائرية ليست محصورة في الماضي؛ فهي تتجدد في الموسيقى والسينما والكتابة والتصميم والمهرجانات، وفي عمل الحرفيين والمبادرات المحلية. وحماية التراث تعني توثيقه واحترام أصحابه، وتشجيع نقل المهارات إلى الأجيال الجديدة، مع إبقاء المجال مفتوحًا للإبداع والتجديد." data-fr="La culture algérienne ne se limite pas au passé : elle se renouvelle dans la musique, le cinéma, l’écriture, le design, les festivals et le travail des artisans. Préserver le patrimoine, c’est le documenter, respecter ses détenteurs et transmettre les savoir-faire tout en laissant place à la création." data-en="Algerian culture is not confined to the past. It continues through music, cinema, writing, design, festivals and artisans’ work. Preserving heritage means documenting it, respecting its keepers and passing on skills while making room for creativity.">الثقافة الجزائرية ليست محصورة في الماضي؛ فهي تتجدد في الموسيقى والسينما والكتابة والتصميم والمهرجانات، وفي عمل الحرفيين والمبادرات المحلية. وحماية التراث تعني توثيقه واحترام أصحابه، وتشجيع نقل المهارات إلى الأجيال الجديدة، مع إبقاء المجال مفتوحًا للإبداع والتجديد.</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <p data-ar="وجهتي DZ — اكتشف الجزائر واحترم تراثها" data-fr="Wajhati DZ — découvrir l’Algérie et respecter son patrimoine" data-en="Wajhati DZ — discover Algeria and respect its heritage">وجهتي DZ — اكتشف الجزائر واحترم تراثها</p>
+  <p>© 2026 Wajhati DZ</p>
+</footer>
+
+<script>
+  // نفس اختيار اللغة الموجود في الصفحة الرئيسية
+  const language = localStorage.getItem("siteLanguage") || "ar";
+
+  document.documentElement.lang = language;
+  document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+
+  document.querySelectorAll("[data-ar]").forEach(element => {
+    const translation = element.getAttribute("data-" + language);
+    if (translation) element.textContent = translation;
+  });
+</script>
+
+</body>
+</html>

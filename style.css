@@ -1,0 +1,719 @@
+
+/* GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Cairo", Arial, sans-serif;
+    background: #faf9f5;
+    color: #24372e;
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+}
+
+
+/* NAVBAR */
+
+.header {
+    width: 100%;
+    background: #ffffff;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 3px 20px rgba(0, 0, 0, 0.06);
+}
+
+.navbar {
+    max-width: 1250px;
+    margin: auto;
+    min-height: 85px;
+    padding: 15px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.logo {
+    color: #174d3b;
+    font-size: 28px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.logo span {
+    color: #c59b45;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: #34473d;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #c59b45;
+}
+
+#language {
+    padding: 10px 14px;
+    border: 1px solid #e5e1d6;
+    border-radius: 8px;
+    background: white;
+    color: #174d3b;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+
+/* HERO */
+
+.hero {
+    min-height: 650px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    padding: 80px 9%;
+    color: white;
+    background: #193b30;
+}
+
+.hero-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: 0;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: rgba(8, 27, 21, 0.18);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 720px;
+}
+
+.hero-label {
+    display: inline-block;
+    color: #e6c477;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-size: clamp(36px, 6vw, 68px);
+    font-weight: 800;
+    line-height: 1.4;
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    max-width: 650px;
+    font-size: 17px;
+    line-height: 2;
+    margin-bottom: 30px;
+    color: #f2f2f2;
+}
+
+.main-btn {
+    display: inline-block;
+    background: #d2a64b;
+    color: #ffffff;
+    padding: 14px 30px;
+    border-radius: 8px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.main-btn:hover {
+    background: #b88931;
+    transform: translateY(-4px);
+}
+
+.hero-bottom {
+    position: absolute;
+    bottom: 25px;
+    left: 7%;
+    right: 7%;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    color: #ffffff;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+
+/* SECTIONS */
+
+.section {
+    padding: 95px 7%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.small-title {
+    display: block;
+    color: #bd9140;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.section-heading h2,
+.about-content h2 {
+    color: #174d3b;
+    font-size: clamp(27px, 4vw, 39px);
+    font-weight: 800;
+    margin: 12px 0;
+}
+
+.section-heading p {
+    color: #777d76;
+    font-size: 15px;
+}
+
+
+/* CITY CARDS */
+
+.city-grid {
+    max-width: 1250px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+}
+
+.city-card {
+    background: #ffffff;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.06);
+    transition: transform 0.35s, box-shadow 0.35s;
+}
+
+.city-card:hover {
+    transform: translateY(-9px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+}
+
+.image-box {
+    height: 245px;
+    overflow: hidden;
+    position: relative;
+    background: #e5e8e1;
+}
+
+.image-box img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.city-card:hover .image-box img {
+    transform: scale(1.07);
+}
+.city-number {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: #d2a64b;
+    color: white;
+    padding: 5px 13px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.card-content {
+    padding: 24px;
+}
+
+.city-category {
+    color: #bd9140;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.card-content h3 {
+    color: #174d3b;
+    font-size: 23px;
+    margin: 8px 0;
+}
+
+.card-content p {
+    color: #747b75;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+
+/* EXPERIENCES */
+
+.experiences-section {
+    background: #eef2ed;
+}
+
+.experience-grid {
+    max-width: 1150px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.experience-card {
+    background: #ffffff;
+    border-radius: 15px;
+    padding: 35px 25px;
+    text-align: center;
+    transition: 0.3s;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.04);
+}
+
+.experience-card:hover {
+    transform: translateY(-7px);
+}
+
+.experience-card span {
+    font-size: 48px;
+}
+
+.experience-card h3 {
+    color: #174d3b;
+    margin: 15px 0 8px;
+    font-size: 19px;
+}
+
+.experience-card p {
+    color: #777d76;
+    font-size: 14px;
+}
+
+
+/* ABOUT */
+
+.about-section {
+    text-align: center;
+    background: #ffffff;
+}
+
+.about-content {
+    max-width: 800px;
+    margin: auto;
+}
+
+.about-content p {
+    color: #70776f;
+    font-size: 16px;
+    line-height: 2.2;
+    margin-top: 15px;
+}
+
+
+/* FOOTER */
+
+.footer {
+    background: #123d30;
+    color: white;
+    padding: 35px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.footer-logo {
+    color: white;
+}
+
+.footer p {
+    font-size: 13px;
+    color: #e0e5df;
+}
+
+.footer > a:last-child {
+    color: #e6c477;
+    font-size: 14px;
+}
+
+
+/* LANGUAGE DIRECTION */
+
+body[dir="ltr"] .hero {
+    text-align: left;
+}
+
+body[dir="rtl"] .hero {
+    text-align: right;
+}
+
+
+/* TABLETS */
+
+@media (max-width: 900px) {
+
+    .navbar {
+        flex-wrap: wrap;
+    }
+
+    .nav-links {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .city-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hero {
+        min-height: 550px;
+    }
+
+}
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .navbar {
+        padding: 15px;
+        gap: 12px;
+    }
+
+    .logo {
+        font-size: 23px;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    #language {
+        padding: 7px;
+        font-size: 12px;
+    }
+
+    .hero {
+        min-height: 520px;
+        padding: 50px 7%;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .hero-content p {
+        font-size: 15px;
+    }
+
+    .section {
+        padding: 65px 5%;
+    }
+
+    .city-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .image-box {
+        height: 240px;
+    }
+
+    .experience-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer {
+        flex-direction: column;
+        text-align: center;
+    }
+    .trip-planner {
+    padding: 80px 6%;
+    background: linear-gradient(135deg, #f4f8f2, #e8f1e9);
+    direction: rtl;
+}
+
+.trip-planner .section-heading {
+    max-width: 700px;
+    margin: 0 auto 35px;
+    text-align: center;
+}
+
+.trip-planner .small-title {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: #b58a3a;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.trip-planner .section-heading h2 {
+    margin: 0 0 15px;
+    color: #174c3c;
+    font-size: clamp(28px, 4vw, 42px);
+}
+
+.trip-planner .section-heading p {
+    margin: 0;
+    color: #617168;
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+.trip-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 18px;
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 32px;
+    background: #ffffff;
+    border: 1px solid #e1eae3;
+    border-radius: 22px;
+    box-shadow: 0 14px 40px rgba(23, 76, 60, 0.10);
+}
+
+.trip-form label {
+    align-self: end;
+    color: #244b3d;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.trip-form select {
+    width: 100%;
+    min-height: 52px;
+    padding: 12px 14px;
+    color: #29463b;
+    background: #f8faf8;
+    border: 1px solid #d8e3da;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 15px;
+    outline: none;
+}
+
+.trip-form select:focus {
+    border-color: #287454;
+    box-shadow: 0 0 0 3px rgba(40, 116, 84, 0.12);
+}
+
+#suggest-trip {
+    grid-column: 1 / -1;
+    min-height: 54px;
+    margin-top: 10px;
+    padding: 14px 24px;
+    color: #ffffff;
+    background: linear-gradient(135deg, #1b654b, #2d8763);
+    border: none;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#suggest-trip:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(27, 101, 75, 0.22);
+}
+
+#trip-result {
+    grid-column: 1 / -1;
+    color: #244b3d;
+    line-height: 1.9;
+}
+
+/* تنسيق الهاتف */
+@media (max-width: 600px) {
+    .trip-planner {
+        padding: 55px 5%;
+    }
+
+    .trip-form {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 22px 18px;
+    }
+
+    .trip-form label {
+        margin-top: 5px;
+    }
+
+    #suggest-trip,
+    #trip-result {
+        grid-column: 1;
+    }
+}
+
+
+}
+/* ===== صمّم رحلتك ===== */
+
+.trip-planner {
+    padding: 80px 6%;
+    background: linear-gradient(135deg, #f4f8f2, #e8f1e9);
+    direction: rtl;
+}
+
+.trip-planner .section-heading {
+    max-width: 700px;
+    margin: 0 auto 35px;
+    text-align: center;
+}
+
+.trip-planner .small-title {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: #b58a3a;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.trip-planner .section-heading h2 {
+    margin: 0 0 15px;
+    color: #174c3c;
+    font-size: clamp(28px, 4vw, 42px);
+}
+
+.trip-planner .section-heading p {
+    margin: 0;
+    color: #617168;
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+.trip-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 18px;
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 32px;
+    background: #ffffff;
+    border: 1px solid #e1eae3;
+    border-radius: 22px;
+    box-shadow: 0 14px 40px rgba(23, 76, 60, 0.10);
+}
+
+.trip-form label {
+    align-self: end;
+    color: #244b3d;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.trip-form select {
+    width: 100%;
+    min-height: 52px;
+    padding: 12px 14px;
+    color: #29463b;
+    background: #f8faf8;
+    border: 1px solid #d8e3da;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 15px;
+    outline: none;
+}
+
+.trip-form select:focus {
+    border-color: #287454;
+    box-shadow: 0 0 0 3px rgba(40, 116, 84, 0.12);
+}
+
+#suggest-trip {
+    grid-column: 1 / -1;
+    min-height: 54px;
+    margin-top: 10px;
+    padding: 14px 24px;
+    color: #ffffff;
+    background: linear-gradient(135deg, #1b654b, #2d8763);
+    border: none;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#suggest-trip:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(27, 101, 75, 0.22);
+}
+
+#trip-result {
+    grid-column: 1 / -1;
+    color: #244b3d;
+    line-height: 1.9;
+}
+
+/* تنسيق الهاتف */
+@media (max-width: 600px) {
+    .trip-planner {
+        padding: 55px 5%;
+    }
+
+    .trip-form {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 22px 18px;
+    }
+
+    .trip-form label {
+        margin-top: 5px;
+    }
+
+    #suggest-trip,
+    #trip-result {
+        grid-column: 1;
+    }
+}

@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mon itinéraire - Wajhati DZ</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 30px 16px;
+      font-family: Arial, sans-serif;
+      background: #f4f7f5;
+      color: #24332c;
+    }
+
+    main {
+      max-width: 850px;
+      margin: auto;
+    }
+
+    .back {
+      color: #18794e;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    h1 {
+      margin-top: 25px;
+    }
+
+    #summary {
+      color: #66736b;
+      margin-bottom: 25px;
+    }
+
+    .day-card {
+      background: white;
+      padding: 20px;
+      margin-bottom: 16px;
+      border-radius: 14px;
+      border-left: 5px solid #249563;
+      box-shadow: 0 4px 15px #0000000d;
+    }
+
+    .day-card h2 {
+      margin-top: 0;
+      color: #18794e;
+    }
+
+    .place {
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .note {
+      color: #66736b;
+      line-height: 1.6;
+    }
+
+    .back-button {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 12px 20px;
+      background: #18794e;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <a class="back" href="index.html">← Retour</a>
+   
+    <h1>Votre programme de voyage</h1>
+    <p id="summary"></p>
+
+    <section id="program"></section>
+
+    <a class="back-button" href="index.html">Modifier mon voyage</a>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+
+    const wilaya = params.get("wilaya");
+    const days = Number(params.get("days"));
+    const style = params.get("style");
+
+    const wilayaNames = {
+      algiers: "Alger",
+      oran: "Oran",
+      constantine: "Constantine",
+      tlemcen: "Tlemcen",
+      ghardaia: "Ghardaïa",
+      djanet: "Djanet"
+    };
+
+    // Lieux proposés pour chaque wilaya
+    const places = {
+      algiers: [
+        "La Casbah d'Alger",
+        "Le Jardin d'Essai",
+        "Le Mémorial du Martyr",
+        "Notre-Dame d'Afrique",
+        "La promenade des Sablettes"
+      ],
+
+      oran: [
+        "Le fort de Santa Cruz",
+        "Le front de mer",
+        "La place du 1er Novembre",
+        "Le palais du Bey",
+        "Le jardin de la Méditerranée"
+      ],
+
+      constantine: [
+        "Le pont Sidi M'Cid",
+        "Le palais Ahmed Bey",
+        "Le monument aux Morts",
+        "Le pont Mellah Slimane",
+        "La vieille ville"
+      ],
+
+      tlemcen: [
+        "Le palais El Mechouar",
+        "La grande mosquée de Tlemcen",
+        "Le plateau de Lalla Setti",
+        "Les cascades d'El Ourit",
+        "Le site de Mansourah"
+      ],
+
+      ghardaia: [
+        "La vieille ville de Ghardaïa",
+        "Le marché de Ghardaïa",
+        "Beni Isguen",
+        "El Atteuf",
+        "La palmeraie du M'Zab"
+      ],
+
+      djanet: [
+        "L'oasis de Djanet",
+        "Le parc culturel du Tassili n'Ajjer",
+        "Erg Admer",
+        "Tadrart Rouge",
+        "Les sites d'art rupestre"
+      ]
+    };
+
+    const styleNames = {
+      culture: "Histoire et culture",
+      nature: "Nature",
+      adventure: "Aventure",
+      relax: "Détente"
+    };
+
+    const summary = document.getElementById("summary");
+    const program = document.getElementById("program");
+
+    
+    
+    if (!places[wilaya] || !days || !style) {
+      summary.textContent =
+        "Les informations du voyage sont manquantes. Retournez à la page de choix.";
+    } else {
+      summary.textContent =
+        wilayaNames[wilaya] + " · " +
+        days + " jour(s) · " +
+        styleNames[style];
+
+      for (let i = 0; i < days; i++) {
+        const card = document.createElement("article");
+        card.className = "day-card";
+
+        const title = document.createElement("h2");
+        title.textContent = "Jour " + (i + 1);
+
+        const place = document.createElement("p");
+        place.className = "place";
+
+        const note = document.createElement("p");
+        note.className = "note";
+if (places[wilaya][i]) {
+          place.textContent = places[wilaya][i];
+          note.textContent =
+            "Découvrez ce lieu et profitez de votre journée.";
+        } else {
+          place.textContent = "Journée libre";
+          note.textContent =
+            "Explorez la région à votre rythme ou ajoutez un lieu à votre programme.";
+        }
+
+        card.appendChild(title);
+        card.appendChild(place);
+        card.appendChild(note);
+
+        program.appendChild(card);
+      }
+    }
+  </script>
+</body>
+</html>

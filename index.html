@@ -36,7 +36,11 @@
 </a></li>
             <li><a href="#experiences" data-ar="اكتشف الجزائر" data-fr="Découvrez l’Algérie" data-en="Discover Algeria">التجارب</a></li>
             <li><a href="#about" data-ar="من نحن" data-fr="À propos" data-en="About">من نحن</a></li>
+            <li><a href="#trip-planner" data-ar="صمم رحلتك" data-fr="Créez votre voyage" data-en="Plan your trip">صمم رحلتك</a></li>
+            
+
         </ul>
+        
 
         <select id="language" aria-label="Choose language">
             <option value="ar">العربية</option>
@@ -78,7 +82,7 @@
     data-en="Welcome to Wajhati DZ">
     أهلاً وسهلاً بكم في وجهتي DZ
 </h1>
-            </h1>
+            
 
             <p
                 data-ar="من سحر الصحراء إلى جمال البحر، اكتشف أجمل الوجهات السياحية في الجزائر."
@@ -133,7 +137,7 @@
 
             <!-- ALGIERS -->
 
-            <article class="city-card">
+           <article class="city-card" onclick="openCity('algiers')">
 <div class="image-box">
                     <img
                         src="https://commons.wikimedia.org/wiki/Special:FilePath/Le_monument_des_martyrs.jpg?width=900"
@@ -171,7 +175,7 @@
 
             <!-- ORAN -->
 
-            <article class="city-card">
+            <article class="city-card" onclick="openCity('oran')">
 
                 <div class="image-box">
                     <img
@@ -205,7 +209,7 @@
 
             <!-- CONSTANTINE -->
 
-            <article class="city-card">
+           <article class="city-card" onclick="openCity('constantine')">
 
                 <div class="image-box">
                     <img
@@ -244,7 +248,7 @@
 
             <!-- DJANET -->
 
-            <article class="city-card">
+            <article class="city-card" onclick="openCity('djanet')">
 <div class="image-box">
                     <img
                         src="https://commons.wikimedia.org/wiki/Special:FilePath/Tassili_N%27ajjer%2C_Djanet.jpg?width=900"
@@ -277,7 +281,7 @@
 
             <!-- GHARDAIA -->
 
-            <article class="city-card">
+            <article class="city-card" onclick="openCity('ghardaia')">
 
                 <div class="image-box">
                     <img
@@ -311,7 +315,7 @@
 
             <!-- TLEMCEN -->
 
-            <article class="city-card">
+            <article class="city-card" onclick="openCity('tlemcen')">
 
                 <div class="image-box">
                     <img
@@ -563,6 +567,10 @@
     window.location.href = "resultat.html?" + params.toString();
   });
 </script>
-
+<script>
+function openCity(city) {
+    window.location.href = "ville.html?city=" + city;
+}
+</script>
 </body>
 </html>

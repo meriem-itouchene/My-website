@@ -1,10 +1,10 @@
 
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mon itinéraire - Wajhati DZ</title>
+  <title>برنامج رحلتي - Wajhati DZ</title>
 
   <style>
     * {
@@ -24,6 +24,22 @@
       margin: auto;
     }
 
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    select {
+      padding: 9px 12px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      background: white;
+      font-size: 15px;
+    }
+
     .back {
       color: #18794e;
       text-decoration: none;
@@ -37,6 +53,7 @@
     #summary {
       color: #66736b;
       margin-bottom: 25px;
+      line-height: 1.7;
     }
 
     .day-card {
@@ -60,7 +77,7 @@
 
     .note {
       color: #66736b;
-      line-height: 1.6;
+      line-height: 1.7;
     }
 
     .back-button {
@@ -72,288 +89,387 @@
       text-decoration: none;
       border-radius: 8px;
     }
+
+    body[dir="rtl"] .day-card {
+      border-left: none;
+      border-right: 5px solid #249563;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 20px 12px;
+      }
+
+      .day-card {
+        padding: 16px;
+      }
+    }
   </style>
 </head>
 
 <body>
   <main>
-    <a class="back" href="index.html">← Retour</a>
-   
-    <h1>Votre programme de voyage</h1>
+    <div class="top">
+      <a class="back" href="index.html" id="back">← العودة</a>
+
+      <select id="language">
+        <option value="ar">العربية</option>
+        <option value="fr">Français</option>
+        <option value="en">English</option>
+      </select>
+    </div>
+
+    <h1 id="heading">برنامج رحلتي</h1>
     <p id="summary"></p>
 
     <section id="program"></section>
 
-    <a class="back-button" href="index.html">Modifier mon voyage</a>
+    <a class="back-button" href="index.html" id="edit">
+      تعديل رحلتي
+    </a>
   </main>
-<script>
-const params = new URLSearchParams(window.location.search);
 
-const wilaya = params.get("wilaya") || "algiers";
-const days = Math.max(1, Math.min(30, Number(params.get("days")) || 1));
-const style = params.get("style") || "culture";
+  <script>
+    const params = new URLSearchParams(window.location.search);
 
-const language = localStorage.getItem("siteLanguage") || "fr";
-const langIndex = { ar: 0, fr: 1, en: 2 }[language] ?? 1;
+    const wilaya = params.get("wilaya") || "algiers";
+    const days = Math.max(1, Math.min(30, Number(params.get("days")) || 1));
+    const style = params.get("style") || "culture";
 
-const translations = {
-  ar: {
-    title: "برنامج رحلتك",
-    summary: "رحلتك إلى",
-    days: "عدد الأيام",
-    day: "اليوم",
-    free: "يوم حرّ للاستراحة أو اكتشاف المكان على راحتك.",
-    back: "العودة لاختيار الرحلة",
-    styles: {
-      culture: "ثقافية",
-      nature: "طبيعة",
-      adventure: "مغامرة",
-      relax: "استرخاء",
-      variety: "تنوع",
-    }
-  },
-  fr: {
-    title: "Votre programme de voyage",
-    summary: "Votre voyage à",
-    days: "Nombre de jours",
-    day: "Jour",
-    free: "Journée libre pour vous reposer ou explorer à votre rythme.",
-    back: "Retour au choix du voyage",
-    styles: {
-      culture: "Culture",
-      nature: "Nature",
-      adventure: "Aventure",
-      relax: "Détente",
-      variety: "Varié",
-    }
-  },
-  en: {
-    title: "Your travel plan",
-    summary: "Your trip to",
-    days: "Number of days",
-    day: "Day",
-    free: "Free day to relax or explore at your own pace.",
-    back: "Back to trip selection",
-    styles: {
-      culture: "Culture",
-      nature: "Nature",
-      adventure: "Adventure",
-      relax: "Relaxation",
-      variety: "Variety",
-    }
-  }
-};
+    const translations = {
+      ar: {
+        heading: "برنامج رحلتي",
+        summary: "رحلتي إلى",
+        days: "أيام",
+        day: "اليوم",
+        free: "يوم حر",
+        note: "اكتشف هذا المكان واستمتع بيومك.",
+        freeNote: "يمكنك استكشاف المنطقة على راحتك أو إضافة مكان آخر إلى برنامجك.",
+        back: "← العودة",
+        edit: "تعديل رحلتي",
+        culture: "ثقافية",
+        nature: "طبيعة",
+        adventure: "مغامرة",
+        relax: "استرخاء",
+        variety: "متنوعة"
+      },
 
-const wilayaNames = {
-  algiers: ["الجزائر العاصمة", "Alger", "Algiers"],
-  oran: ["وهران", "Oran", "Oran"],
-  constantine: ["قسنطينة", "Constantine", "Constantine"],
-  tlemcen: ["تلمسان", "Tlemcen", "Tlemcen"],
-  ghardaia: ["غرداية", "Ghardaïa", "Ghardaia"],
-  djanet: ["جانت", "Djanet", "Djanet"]
-};
+      fr: {
+        heading: "Votre programme de voyage",
+        summary: "Votre voyage à",
+        days: "jours",
+        day: "Jour",
+        free: "Journée libre",
+        note: "Découvrez cet endroit et profitez de votre journée.",
+        freeNote: "Explorez la région à votre rythme ou ajoutez un autre lieu à votre programme.",
+        back: "← Retour",
+        edit: "Modifier mon voyage",
+        culture: "Culture",
+        nature: "Nature",
+        adventure: "Aventure",
+        relax: "Détente",
+        variety: "Varié"
+      },
 
-/* كل مكان مكتوب بالعربية والفرنسية والإنجليزية */
-const places = {
-  algiers: {
-    culture: [
-      ["قصبة الجزائر", "Casbah d’Alger", "Casbah of Algiers"],
-      ["مقام الشهيد", "Mémorial du Martyr", "Martyrs’ Memorial"],
-      ["متحف باردو", "Musée du Bardo", "Bardo Museum"],
-      ["جامع الجزائر", "Grande Mosquée d’Alger", "Great Mosque of Algiers"]
-    ],
-    nature: [
-      ["حديقة التجارب بالحامة", "Jardin d’Essai du Hamma", "Hamma Botanical Garden"],
-      ["غابة بن عكنون", "Forêt de Ben Aknoun", "Ben Aknoun Forest"],
-      ["شاطئ سيدي فرج", "Plage de Sidi Fredj", "Sidi Fredj Beach"]
-    ],
-    adventure: [
-      ["التجول في قصبة الجزائر", "Balade dans la Casbah", "Walk through the Casbah"],
-      ["زيارة تيبازة", "Excursion à Tipaza", "Trip to Tipaza"],
-      ["استكشاف سيدي فرج", "Découverte de Sidi Fredj", "Explore Sidi Fredj"]
-    ],
-    relax: [
-      ["حديقة التجارب بالحامة", "Jardin d’Essai du Hamma", "Hamma Botanical Garden"],
-      ["واجهة سيدي فرج البحرية", "Front de mer de Sidi Fredj", "Sidi Fredj waterfront"],
-      ["كورنيش الجزائر", "Corniche d’Alger", "Algiers Corniche"]
-    ]
-  },
+      en: {
+        heading: "My Travel Itinerary",
+        summary: "Your trip to",
+        days: "days",
+        day: "Day",
+        free: "Free day",
+        note: "Discover this place and enjoy your day.",
+        freeNote: "Explore the area at your own pace or add another place to your itinerary.",
+        back: "← Back",
+        edit: "Edit my trip",
+        culture: "Culture",
+        nature: "Nature",
+        adventure: "Adventure",
+        relax: "Relaxation",
+        variety: "Variety"
+      }
+    };
 
-  oran: {
-    culture: [
-      ["قلعة سانتا كروز", "Fort de Santa Cruz", "Santa Cruz Fort"],
-      ["قصر الباي", "Palais du Bey", "Bey Palace"],
-      ["مسرح وهران الجهوي", "Théâtre régional d’Oran", "Oran Regional Theatre"]
-    ],
-    nature: [
-      ["غابة مسيلة", "Forêt de M’sila", "M’sila Forest"],
-      ["شاطئ الأندلسيات", "Plage des Andalouses", "Andalouses Beach"],
-      ["شاطئ مداغ", "Plage de Madagh", "Madagh Beach"]
-    ],
-    adventure: [
-      ["الصعود إلى قلعة سانتا كروز", "Montée au fort de Santa Cruz", "Hike up to Santa Cruz Fort"],
-      ["استكشاف المدينة القديمة", "Découverte de la vieille ville", "Explore the old town"],
-      ["زيارة شاطئ مداغ", "Excursion à la plage de Madagh", "Trip to Madagh Beach"]
-    ],
-    relax: [
-      ["واجهة وهران البحرية", "Front de mer d’Oran", "Oran waterfront"],
-      ["شاطئ الأندلسيات", "Plage des Andalouses", "Andalouses Beach"],
-      ["حديقة المدينة الجديدة", "Jardin de la nouvelle ville", "New City Garden"]
-    ]
-  },
-constantine: {
-    culture: [
-      ["جسر سيدي مسيد", "Pont Sidi M’Cid", "Sidi M’Cid Bridge"],
-      ["قصر أحمد باي", "Palais Ahmed Bey", "Ahmed Bey Palace"],
-      ["مسجد الأمير عبد القادر", "Mosquée Émir Abdelkader", "Emir Abdelkader Mosque"]
-    ],
-    nature: [
-      ["حدائق باردو", "Jardins de Bardo", "Bardo Gardens"],
-      ["مضائق وادي الرمال", "Gorges du Rhumel", "Rhumel Gorge"],
-      ["غابة جبل الوحش", "Forêt de Djebel El Ouahch", "Djebel El Ouahch Forest"]
-    ],
-    adventure: [
-      ["جولة على جسور قسنطينة", "Balade des ponts de Constantine", "Walk across Constantine’s bridges"],
-      ["استكشاف مضائق وادي الرمال", "Découverte des gorges du Rhumel", "Explore Rhumel Gorge"],
-      ["زيارة جبل الوحش", "Excursion à Djebel El Ouahch", "Trip to Djebel El Ouahch"]
-    ],
-    relax: [
-      ["حدائق باردو", "Jardins de Bardo", "Bardo Gardens"],
-      ["حديقة بن ناصر", "Jardin Ben Nacer", "Ben Nacer Garden"],
-      ["جولة في وسط المدينة", "Promenade au centre-ville", "Walk in the city centre"]
-    ]
-  },
+    const wilayaNames = {
+      algiers: {
+        ar: "الجزائر العاصمة",
+        fr: "Alger",
+        en: "Algiers"
+      },
+      oran: {
+        ar: "وهران",
+        fr: "Oran",
+        en: "Oran"
+      },
+      constantine: {
+        ar: "قسنطينة",
+        fr: "Constantine",
+        en: "Constantine"
+      },
+      tlemcen: {
+        ar: "تلمسان",
+        fr: "Tlemcen",
+        en: "Tlemcen"
+      },
+      ghardaia: {
+        ar: "غرداية",
+        fr: "Ghardaïa",
+        en: "Ghardaia"
+      },
+      djanet: {
+        ar: "جانت",
+        fr: "Djanet",
+        en: "Djanet"
+      }
+    };
 
-  tlemcen: {
-    culture: [
-      ["قصر المشور", "Palais El Mechouar", "El Mechouar Palace"],
-      ["مسجد سيدي بومدين", "Mosquée de Sidi Boumediene", "Sidi Boumediene Mosque"],
-      ["المدينة القديمة", "Vieille ville de Tlemcen", "Old Town of Tlemcen"]
-    ],
-    nature: [
-      ["شلالات الوريط", "Cascades d’El Ourit", "El Ourit Waterfalls"],
-      ["غابة لالة ستي", "Forêt de Lalla Setti", "Lalla Setti Forest"],
-      ["هضبة لالة ستي", "Plateau de Lalla Setti", "Lalla Setti Plateau"]
-    ],
-    adventure: [
-      ["زيارة شلالات الوريط", "Excursion aux cascades d’El Ourit", "Trip to El Ourit Waterfalls"],
-      ["استكشاف هضبة لالة ستي", "Découverte du plateau de Lalla Setti", "Explore Lalla Setti Plateau"],
-      ["جولة في المدينة القديمة", "Balade dans la vieille ville", "Walk through the old town"]
-    ],
-    relax: [
-      ["هضبة لالة ستي", "Plateau de Lalla Setti", "Lalla Setti Plateau"],
-      ["حدائق تلمسان الوطنية", "Jardins de Tlemcen", "Tlemcen Gardens"],
-      ["شلالات الوريط", "Cascades d’El Ourit", "El Ourit Waterfalls"]
-    ]
-  },
+    const places = {
+      algiers: {
+        culture: [
+          ["قصبة الجزائر", "Casbah d’Alger", "Casbah of Algiers"],
+          ["مقام الشهيد", "Mémorial du Martyr", "Martyrs’ Memorial"],
+          ["متحف باردو", "Musée du Bardo", "Bardo Museum"],
+          ["جامع الجزائر", "Grande Mosquée d’Alger", "Great Mosque of Algiers"]
+        ],
+        nature: [
+          ["حديقة التجارب بالحامة", "Jardin d’Essai du Hamma", "Hamma Botanical Garden"],
+          ["غابة بن عكنون", "Forêt de Ben Aknoun", "Ben Aknoun Forest"],
+          ["شاطئ سيدي فرج", "Plage de Sidi Fredj", "Sidi Fredj Beach"]
+        ],
+        adventure: [
+          ["التجول في قصبة الجزائر", "Balade dans la Casbah", "Walk through the Casbah"],
+          ["زيارة تيبازة", "Excursion à Tipaza", "Trip to Tipaza"],
+          ["استكشاف سيدي فرج", "Découverte de Sidi Fredj", "Explore Sidi Fredj"]
+        ],
+        relax: [
+          ["حديقة التجارب بالحامة", "Jardin d’Essai du Hamma", "Hamma Botanical Garden"],
+          ["واجهة سيدي فرج البحرية", "Front de mer de Sidi Fredj", "Sidi Fredj waterfront"],
+          ["كورنيش الجزائر", "Corniche d’Alger", "Algiers Corniche"]
+        ]
+      },
 
-  ghardaia: {
-    culture: [
-      ["قصر بني يزقن", "Ksar de Beni Isguen", "Beni Isguen Ksar"],
-      ["قصر غرداية", "Ksar de Ghardaïa", "Ghardaia Ksar"],
-      ["سوق غرداية", "Marché de Ghardaïa", "Ghardaia Market"]
-    ],
-    nature: [
-      ["واحة غرداية", "Oasis de Ghardaïa", "Ghardaia Oasis"],
-      ["وادي ميزاب", "Vallée du M’Zab", "M’Zab Valley"],
-      ["واحات بني يزقن", "Oasis de Beni Isguen", "Beni Isguen Oasis"]
-    ],
-    adventure: [
-      ["جولة في وادي ميزاب", "Balade dans la vallée du M’Zab", "Explore the M’Zab Valley"],
-      ["زيارة قصور وادي ميزاب", "Découverte des ksour du M’Zab", "Visit the M’Zab ksour"],
-      ["استكشاف الواحات", "Découverte des oasis", "Explore the oases"]
-    ],
-    relax: [
-      ["واحة غرداية", "Oasis de Ghardaïa", "Ghardaia Oasis"],
-      ["سوق غرداية", "Marché de Ghardaïa", "Ghardaia Market"],
-      ["جولة في المدينة القديمة", "Promenade dans la vieille ville", "Walk through the old town"]
-    ]
-  },
+      oran: {
+        culture: [
+          ["قلعة سانتا كروز", "Fort de Santa Cruz", "Santa Cruz Fort"],
+          ["قصر الباي", "Palais du Bey", "Bey Palace"],
+          ["مسرح وهران الجهوي", "Théâtre régional d’Oran", "Oran Regional Theatre"]
+        ],
+        nature: [
+          ["غابة مسيلة", "Forêt de M’sila", "M’sila Forest"],
+          ["شاطئ الأندلسيات", "Plage des Andalouses", "Andalouses Beach"],
+          ["شاطئ مداغ", "Plage de Madagh", "Madagh Beach"]
+        ],
+        adventure: [
+          ["الصعود إلى قلعة سانتا كروز", "Montée au fort de Santa Cruz", "Hike up to Santa Cruz Fort"],
+          ["استكشاف المدينة القديمة", "Découverte de la vieille ville", "Explore the old town"],
+          ["زيارة شاطئ مداغ", "Excursion à la plage de Madagh", "Trip to Madagh Beach"]
+        ],
+        relax: [
+          ["واجهة وهران البحرية", "Front de mer d’Oran", "Oran waterfront"],
+          ["شاطئ الأندلسيات", "Plage des Andalouses", "Andalouses Beach"],
+          ["حديقة المدينة الجديدة", "Jardin de la nouvelle ville", "New City Garden"]
+        ]
+      },
 
-  djanet: {
-    culture: [
-      ["متحف جانت", "Musée de Djanet", "Djanet Museum"],
-      ["القصور القديمة", "Vieux ksour de Djanet", "Old ksour of Djanet"],
-      ["المدينة القديمة", "Vieille ville de Djanet", "Old Town of Djanet"]
-    ],
-    nature: [
-      ["طاسيلي ناجر", "Tassili n’Ajjer", "Tassili n’Ajjer"],
-      ["وادي إهرير", "Oued d’Essendilène", "Essendilène Valley"],
-      ["واحة جانت", "Oasis de Djanet", "Djanet Oasis"]
-    ],
-    adventure: [
-      ["زيارة طاسيلي ناجر", "Excursion au Tassili n’Ajjer", "Trip to Tassili n’Ajjer"],
-      ["استكشاف وادي إهرير", "Découverte d’Essendilène", "Explore Essendilène"],
-      ["جولة في الواحة", "Balade dans l’oasis", "Walk through the oasis"]
-    ],
-    relax: [
-      ["واحة جانت", "Oasis de Djanet", "Djanet Oasis"],
-      ["جولة في المدينة", "Promenade dans la ville", "Walk around the town"],
-      ["زيارة وادي إهرير", "Excursion à Essendilène", "Trip to Essendilène"]
-    ]
-  }
-};
-const t = translations[language] || translations.fr;
-const wilayaName = (wilayaNames[wilaya] || wilayaNames.algiers)[langIndex];
-let selectedPlaces;
+      constantine: {
+        culture: [
+          ["جسر سيدي مسيد", "Pont Sidi M’Cid", "Sidi M’Cid Bridge"],
+          ["قصر أحمد باي", "Palais Ahmed Bey", "Ahmed Bey Palace"],
+          ["مسجد الأمير عبد القادر", "Mosquée Émir Abdelkader", "Emir Abdelkader Mosque"]
+        ],
+        nature: [
+          ["حدائق باردو", "Jardins de Bardo", "Bardo Gardens"],
+          ["مضائق وادي الرمال", "Gorges du Rhumel", "Rhumel Gorge"],
+          ["غابة جبل الوحش", "Forêt de Djebel El Ouahch", "Djebel El Ouahch Forest"]
+        ],
+        adventure: [
+          ["جولة على جسور قسنطينة", "Balade des ponts de Constantine", "Walk across Constantine’s bridges"],
+          ["استكشاف مضائق وادي الرمال", "Découverte des gorges du Rhumel", "Explore Rhumel Gorge"],
+          ["زيارة جبل الوحش", "Excursion à Djebel El Ouahch", "Trip to Djebel El Ouahch"]
+        ],
+        relax: [
+          ["حدائق باردو", "Jardins de Bardo", "Bardo Gardens"],
+          ["حديقة بن ناصر", "Jardin Ben Nacer", "Ben Nacer Garden"],
+          ["جولة في وسط المدينة", "Promenade au centre-ville", "Walk in the city centre"]
+        ]
+      },
 
-if (style === "variety") {
-  const categories = ["culture", "nature", "adventure", "relax"]
-    .map(category => places[wilaya]?.[category] || []);
+      tlemcen: {
+        culture: [
+          ["قصر المشور", "Palais El Mechouar", "El Mechouar Palace"],
+          ["مسجد سيدي بومدين", "Mosquée de Sidi Boumediene", "Sidi Boumediene Mosque"],
+          ["المدينة القديمة", "Vieille ville de Tlemcen", "Old Town of Tlemcen"]
+        ],
+        nature: [
+          ["شلالات الوريط", "Cascades d’El Ourit", "El Ourit Waterfalls"],
+          ["غابة لالة ستي", "Forêt de Lalla Setti", "Lalla Setti Forest"],
+          ["هضبة لالة ستي", "Plateau de Lalla Setti", "Lalla Setti Plateau"]
+        ],
+        adventure: [
+          ["زيارة شلالات الوريط", "Excursion aux cascades d’El Ourit", "Trip to El Ourit Waterfalls"],
+          ["استكشاف هضبة لالة ستي", "Découverte du plateau de Lalla Setti", "Explore Lalla Setti Plateau"],
+          ["جولة في المدينة القديمة", "Balade dans la vieille ville", "Walk through the old town"]
+        ],
+        relax: [
+          ["هضبة لالة ستي", "Plateau de Lalla Setti", "Lalla Setti Plateau"],
+          ["حدائق تلمسان الوطنية", "Jardins de Tlemcen", "Tlemcen Gardens"],
+          ["شلالات الوريط", "Cascades d’El Ourit", "El Ourit Waterfalls"]
+        ]
+      },
 
-  selectedPlaces = [];
-  const seen = new Set();
-  const maxLength = Math.max(...categories.map(category => category.length));
+      ghardaia: {
+        culture: [
+          ["قصر بني يزقن", "Ksar de Beni Isguen", "Beni Isguen Ksar"],
+          ["قصر غرداية", "Ksar de Ghardaïa", "Ghardaia Ksar"],
+          ["سوق غرداية", "Marché de Ghardaïa", "Ghardaia Market"]
+        ],
+        nature: [
+          ["واحة غرداية", "Oasis de Ghardaïa", "Ghardaia Oasis"],
+          ["وادي ميزاب", "Vallée du M’Zab", "M’Zab Valley"],
+          ["واحات بني يزقن", "Oasis de Beni Isguen", "Beni Isguen Oasis"]
+        ],
+        adventure: [
+          ["جولة في وادي ميزاب", "Balade dans la vallée du M’Zab", "Explore the M’Zab Valley"],
+          ["زيارة قصور وادي ميزاب", "Découverte des ksour du M’Zab", "Visit the M’Zab ksour"],
+          ["استكشاف الواحات", "Découverte des oasis", "Explore the oases"]
+        ],
+        relax: [
+          ["واحة غرداية", "Oasis de Ghardaïa", "Ghardaia Oasis"],
+          ["سوق غرداية", "Marché de Ghardaïa", "Ghardaia Market"],
+          ["جولة في المدينة القديمة", "Promenade dans la vieille ville", "Walk through the old town"]
+        ]
+      },
 
-  for (let i = 0; i < maxLength; i++) {
-    for (const category of categories) {
-      const place = category[i];
+      djanet: {
+        culture: [
+          ["متحف جانت", "Musée de Djanet", "Djanet Museum"],
+          ["القصور القديمة", "Vieux ksour de Djanet", "Old ksour of Djanet"],
+          ["المدينة القديمة", "Vieille ville de Djanet", "Old Town of Djanet"]
+        ],
+        nature: [
+          ["طاسيلي ناجر", "Tassili n’Ajjer", "Tassili n’Ajjer"],
+          ["وادي إهرير", "Oued d’Essendilène", "Essendilène Valley"],
+          ["واحة جانت", "Oasis de Djanet", "Djanet Oasis"]
+        ],
+        adventure: [
+          ["زيارة طاسيلي ناجر", "Excursion au Tassili n’Ajjer", "Trip to Tassili n’Ajjer"],
+          ["استكشاف وادي إهرير", "Découverte d’Essendilène", "Explore Essendilène"],
+          ["جولة في الواحة", "Balade dans l’oasis", "Walk through the oasis"]
+        ],
+        relax: [
+          ["واحة جانت", "Oasis de Djanet", "Djanet Oasis"],
+          ["جولة في المدينة", "Promenade dans la ville", "Walk around the town"],
+          ["زيارة وادي إهرير", "Excursion à Essendilène", "Trip to Essendilène"]
+        ]
+      }
+    };
 
-      if (place) {
-        const key = place.join("|");
+    const languageSelect = document.getElementById("language");
+    const summary = document.getElementById("summary");
+    const program = document.getElementById("program");
 
-        if (!seen.has(key)) {
-          seen.add(key);
-          selectedPlaces.push(place);
+    function getSelectedPlaces() {
+      const cityPlaces = places[wilaya];
+
+      if (!cityPlaces) {
+        return [];
+      }
+
+      if (style === "variety") {
+        const categories = ["culture", "nature", "adventure", "relax"]
+          .map(category => cityPlaces[category] || []);
+
+        const result = [];
+        const seen = new Set();
+        const maxLength = Math.max(...categories.map(category => category.length));
+
+        for (let i = 0; i < maxLength; i++) {
+          for (const category of categories) {
+            const place = category[i];
+
+            if (place) {
+              const key = place.join("|");
+
+              if (!seen.has(key)) {
+                seen.add(key);
+                result.push(place);
+              }
+            }
+          }
         }
+
+        return result;
+      }
+
+      return cityPlaces[style] || [];
+    }
+
+    function showProgram(language) {
+      const t = translations[language] || translations.ar;
+      const cityName = wilayaNames[wilaya];
+
+      document.documentElement.lang = language;
+      document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+
+      document.getElementById("heading").textContent = t.heading;
+      document.getElementById("back").textContent = t.back;
+      document.getElementById("edit").textContent = t.edit;
+
+      program.innerHTML = "";
+
+      if (!cityName || !places[wilaya] || !t[style]) {
+        summary.textContent = "معلومات الرحلة غير متوفرة. ارجعي إلى صفحة اختيار الرحلة.";
+        return;
+      }
+
+      summary.textContent =
+        t.summary + " " + cityName[language] +
+        " · " + days + " " + t.days +
+        " · " + t[style];
+
+      const selectedPlaces = getSelectedPlaces();
+
+      for (let i = 0; i < days; i++) {
+        const card = document.createElement("article");
+        card.className = "day-card";
+
+        const title = document.createElement("h2");
+        title.textContent = t.day + " " + (i + 1);
+
+        const place = document.createElement("p");
+        place.className = "place";
+
+        const note = document.createElement("p");
+        note.className = "note";
+
+        if (i < selectedPlaces.length) {
+          place.textContent = selectedPlaces[i][
+            language === "ar" ? 0 : language === "fr" ? 1 : 2
+          ];
+
+          note.textContent = t.note;
+        } else {
+          place.textContent = t.free;
+          note.textContent = t.freeNote;
+        }
+
+        card.appendChild(title);
+        card.appendChild(place);
+        card.appendChild(note);
+
+        program.appendChild(card);
       }
     }
-  }
-} else {
-  selectedPlaces = places[wilaya]?.[style] || places.algiers.culture;
-}
 
-document.querySelector("h1").textContent = t.title;
+    const savedLanguage = localStorage.getItem("siteLanguage") || "ar";
+    const initialLanguage = translations[savedLanguage] ? savedLanguage : "ar";
 
-document.querySelector("#summary").remove();
-const program = document.querySelector("#program");
-program.innerHTML = "";
+    languageSelect.value = initialLanguage;
+    showProgram(initialLanguage);
 
-for (let i = 0; i < days; i++) {
-  const item = document.createElement("section");
-  item.className = "day-card";
-
-  const heading = document.createElement("h2");
-  heading.textContent = `${t.day} ${i + 1}`;
-
-  const description = document.createElement("p");
-
-  if (i < selectedPlaces.length) {
-    description.textContent = selectedPlaces[i][langIndex];
-  } else {
-    description.textContent = t.free;
-  }
-
-  item.appendChild(heading);
-  item.appendChild(description);
-  program.appendChild(item);
-}
-
-const backButton = document.querySelector(".back, .back-button");
-if (backButton) {
-  backButton.textContent = t.back;
-}
-</script>
-  
+    languageSelect.addEventListener("change", function () {
+      localStorage.setItem("siteLanguage", this.value);
+      showProgram(this.value);
+    });
+  </script>
 </body>
 </html>

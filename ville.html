@@ -1,0 +1,1701 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wajhati DZ - Destination</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f7f5;
+    color: #26352e;
+}
+
+header {
+    background: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    box-shadow: 0 2px 10px #00000010;
+}
+
+.logo {
+    color: #16845b;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.back-button {
+    background: #16845b;
+    color: white;
+    text-decoration: none;
+    padding: 11px 18px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.back-button:hover {
+    background: #106b49;
+}
+
+select {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: white;
+    font-size: 15px;
+}
+
+.hero {
+    min-height: 330px;
+    background: linear-gradient(120deg, #164d3b, #3c9670);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    padding: 40px 20px;
+}
+
+.hero-content {
+    max-width: 750px;
+}
+
+.hero h1 {
+    font-size: 45px;
+    margin-bottom: 18px;
+}
+
+.hero p {
+    font-size: 19px;
+    line-height: 1.8;
+}
+
+.container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 45px 20px;
+}
+
+.section-title {
+    font-size: 27px;
+    color: #16845b;
+    margin-bottom: 20px;
+}
+
+.description {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    line-height: 2;
+    margin-bottom: 45px;
+    box-shadow: 0 3px 12px #00000008;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+    margin-bottom: 45px;
+}
+
+.place-card,
+.hotel-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px #00000012;
+    transition: 0.3s;
+}
+
+.place-card:hover,
+.hotel-card:hover {
+    transform: translateY(-5px);
+}
+
+.place-card img,
+.hotel-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    display: block;
+    background: #e5eee8;
+}
+
+.place-info,
+.hotel-info {
+    padding: 20px;
+}
+
+.place-type {
+    color: #16845b;
+    font-size: 13px;
+}
+
+.place-info h3,
+.hotel-info h3 {
+    color: #16845b;
+    margin: 12px 0;
+    font-size: 20px;
+}
+
+.place-info p,
+.hotel-info p {
+    line-height: 1.8;
+    color: #68736c;
+}
+
+.map-button {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 16px;
+    background: #16845b;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.map-button:hover {
+    background: #106b49;
+}
+
+.empty-message {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    color: #68736c;
+    text-align: center;
+    grid-column: 1 / -1;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #173e30;
+    color: white;
+    margin-top: 30px;
+}
+
+@media(max-width: 600px) {
+    header {
+        padding: 15px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .header-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Wajhati DZ</div>
+
+    <div class="header-actions">
+        <a href="index.html" class="back-button" id="backButton">
+            ← الرجوع إلى الصفحة الرئيسية
+        </a>
+
+        <select id="language">
+            <option value="ar">العربية</option>
+            <option value="fr">Français</option>
+            <option value="en">English</option>
+        </select>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1 id="cityName"></h1>
+        <p id="cityIntro"></p>
+    </div>
+</section>
+
+<main class="container">
+
+    <section>
+        <h2 class="section-title" id="aboutTitle"></h2>
+        <div class="description" id="cityDescription"></div>
+    </section>
+
+    <section>
+        <h2 class="section-title" id="placesTitle"></h2>
+        <div class="cards" id="placesContainer"></div>
+    </section>
+
+    <section>
+        <h2 class="section-title" id="hotelsTitle"></h2>
+        <div class="cards" id="hotelsContainer"></div>
+    </section>
+
+</main>
+
+<footer>
+    <p id="footerText"></p>
+</footer>
+
+<script>
+const translations = {
+    ar: {
+        back: "← الرجوع إلى الصفحة الرئيسية",
+        about: "نبذة عن الوجهة",
+        places: "الأماكن السياحية",
+        hotels: "الفنادق وأماكن الإقامة",
+        footer: "وجهتي DZ - اكتشف جمال الجزائر",
+        noCity: "الوجهة غير موجودة",
+        noInfo: "المعلومات غير متوفرة حالياً",
+        type: "معلم سياحي",
+        activity: "اكتشاف المكان والتقاط الصور",
+        hotelType: "مكان إقامة",
+        map: "عرض الموقع على الخريطة",
+        noPlaces: "لا توجد معلومات عن المعالم حالياً",
+        noHotels: "لا توجد معلومات عن أماكن الإقامة حالياً"
+    },
+    fr: {
+        back: "← Retour à la page principale",
+        about: "À propos de la destination",
+        places: "Lieux touristiques",
+        hotels: "Hôtels et hébergements",
+        footer: "Wajhati DZ - Découvrez la beauté de l'Algérie",
+        noCity: "Destination introuvable",
+        noInfo: "Informations non disponibles",
+        type: "Site touristique",
+        activity: "Découverte et photographie",
+        hotelType: "Hébergement",
+        map: "Voir sur la carte",
+        noPlaces: "Aucun site touristique disponible",
+        noHotels: "Aucun hébergement disponible"
+    },
+    en: {
+        back: "← Back to Home",
+        about: "About the destination",
+        places: "Tourist attractions",
+        hotels: "Hotels and accommodation",
+        footer: "Wajhati DZ - Discover the beauty of Algeria",
+        noCity: "Destination not found",
+        noInfo: "Information is currently unavailable",
+        type: "Tourist attraction",
+        activity: "Explore and take photos",
+        hotelType: "Accommodation",
+        map: "View on map",
+        noPlaces: "No tourist attractions available",
+        noHotels: "No accommodation information available"
+    }
+};
+
+const defaultPlaceImage =
+"https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=900";
+
+const defaultHotelImage =
+"https://images.unsplash.com/photo-1566073771259-6a8506099945?w=900";
+
+const citiesData = {
+
+    algiers: {
+        name: {
+            ar: "الجزائر العاصمة",
+            fr: "Alger",
+            en: "Algiers"
+        },
+        intro: {
+            ar: "اكتشفي العاصمة الجزائرية وجمالها بين البحر والتاريخ.",
+            fr: "Découvrez Alger, entre mer et histoire.",
+            en: "Discover Algiers, between sea and history."
+        },
+        description: {
+            ar: "الجزائر العاصمة هي عاصمة البلاد، تتميز بموقعها الساحلي ومعالمها التاريخية وأحيائها العريقة.",
+            fr: "Alger est la capitale du pays, connue pour son littoral et son patrimoine historique.",
+            en: "Algiers is the capital, known for its coastline and historic neighborhoods."
+        },
+        places: [
+            {
+                ar: "مقام الشهيد",
+                fr: "Mémorial du Martyr",
+                en: "Martyrs' Memorial",
+                image: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Le_M%C3%A9morial_du_Martyr_%2816464932931%29.jpg/1280px-Le_M%C3%A9morial_du_Martyr_%2816464932931%29.jpg"
+            },
+            {
+                ar: "قصبة الجزائر",
+                fr: "Casbah d'Alger",
+                en: "Casbah of Algiers",
+                image: "https://upload.wikimedia.org/wikipedia/commons/3/3e/Photo_de_la_Casbah_d%27Alger_en_Algerie.jpg"
+            },
+            {
+                ar: "حديقة التجارب",
+                fr: "Jardin d'Essai",
+                en: "Botanical Garden",
+                image: "https://media-cdn.tripadvisor.com/media/photo-s/19/e1/ea/7c/20191026-153529-01-largejpg.jpg"
+            },
+            {
+                ar: "جامع الجزائر",
+                fr: "Grande Mosquée d'Alger",
+                en: "Great Mosque of Algiers",
+                image: "https://www.aljazeera.net/wp-content/uploads/2024/02/shutterstock_2141554605-1708875178.jpg?resize=1800%2C1800"
+            },
+            {
+                ar: "كنيسة السيدة الإفريقية",
+                fr: "Basilique Notre-Dame d'Afrique",
+                en: "Notre-Dame d'Afrique",
+                image: "https://upload.wikimedia.org/wikipedia/commons/c/c4/Notre_Dame_d%27Afrique2.jpg"
+            },
+            {
+                ar: "رياض الفتح",
+                fr: "Riadh El Feth",
+                en: "Riadh El Feth",
+                image: "https://upload.wikimedia.org/wikipedia/commons/d/d5/Ryadh_El_Feth_%D8%B1%D9%8A%D8%A7%D8%B6_%D8%A7%D9%84%D9%81%D8%AA%D8%AD.jpg"
+            },
+            {
+                ar: "ممشى الصابلات",
+                fr: "Promenade des Sablettes",
+                en: "Sablettes Promenade",
+                image: "https://journals.openedition.org/mediterranee/docannexe/image/14213/img-5.png"
+            }
+        ],
+        hotels: [
+            {
+                ar: "فندق الأوراسي",
+                fr: "Hôtel El Aurassi",
+                en: "El Aurassi Hotel",
+                image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=900"
+            },
+            {
+                ar: "فندق سوفيتال الجزائر",
+                fr: "Sofitel Algiers Hamma Garden",
+                en: "Sofitel Algiers Hamma Garden",
+                image: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=900"
+            },
+            {
+                ar: "فندق رالف",
+                fr: "Hôtel RALF",
+                en: "Hotel RALF",
+                image: "https://images.unsplash.com/photo-1564501049412-61c2a3083791?w=900"
+            },
+            {
+                ar: "فندق حياة ريجنسي",
+                fr: "Hyatt Regency Algiers Airport",
+                en: "Hyatt Regency Algiers Airport",
+                image: "https://images.unsplash.com/photo-1582719508461-905c673771fd?w=900"
+            },
+            {
+                ar: "فندق هوليداي إن الشراقة",
+                fr: "Holiday Inn Algiers Cheraga Tower",
+                en: "Holiday Inn Algiers Cheraga Tower",
+                image: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=900"
+            },
+            {
+                ar: "فندق لاماراز",
+                fr: "Lamaraz Arts Hotel",
+                en: "Lamaraz Arts Hotel",
+                image: "https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=900"
+            },
+            {
+                ar: "فندق الجزائر",
+                fr: "Hôtel El Djazaïr",
+                en: "Hotel El Djazair",
+                image: "https://images.unsplash.com/photo-1563911302283-d2bc129e7570?w=900"
+            },
+            {
+                ar: "فندق ماريوت باب الزوار",
+                fr: "Algiers Marriott Hotel",
+                en: "Algiers Marriott Hotel Bab Ezzouar",
+                image: "https://images.unsplash.com/photo-1568084680786-a84f91d1153c?w=900"
+            }
+        ]
+    },
+
+  
+oran: {
+    name: {
+        ar: "وهران",
+        fr: "Oran",
+        en: "Oran"
+    },
+
+    intro: {
+        ar: "اكتشفي وهران، الباهية، مدينة البحر والتاريخ والموسيقى.",
+        fr: "Découvrez Oran, El Bahia, la ville de la mer, de l'histoire et de la musique.",
+        en: "Discover Oran, El Bahia, a city of the sea, history and music."
+    },
+
+    description: {
+        ar: "تقع وهران في غرب الجزائر، وتتميز بساحلها الجميل ومعالمها التاريخية وأحيائها العريقة وشهرتها بموسيقى الراي. إنها وجهة تجمع بين السياحة الثقافية والاستجمام على الشواطئ.",
+        fr: "Située à l'ouest de l'Algérie, Oran se distingue par son littoral, son patrimoine historique, ses quartiers anciens et sa célèbre musique raï.",
+        en: "Located in western Algeria, Oran is known for its coastline, historic heritage, old neighborhoods and famous raï music."
+    },
+
+    
+places: [
+    {
+        ar: "قلعة سانتا كروز",
+        fr: "Fort Santa Cruz",
+        en: "Santa Cruz Fort",
+        image: "https://commons.wikimedia.org/wiki/Special:FilePath/Fort%20Santa%20Cruz%20Oran.jpg"
+    },
+    {
+        ar: "كنيسة سانتا كروز",
+        fr: "Chapelle Santa Cruz",
+        en: "Santa Cruz Chapel",
+        image: "https://commons.wikimedia.org/wiki/Special:FilePath/Chapelle%20de%20Santa%20Cruz%20(Oran)%2001.jpg"
+    },
+    {
+        ar: "قصر الباي",
+        fr: "Palais du Bey",
+        en: "Bey Palace",
+        image: "https://commons.wikimedia.org/wiki/Special:FilePath/Palais%20du%20Bey%20DemeureMod%20(Oran)%20(13).jpg"
+    },
+    {
+        ar: "واجهة البحر",
+        fr: "Front de mer",
+        en: "Seafront",
+        image: "https://commons.wikimedia.org/wiki/Special:FilePath/Oran%20-%20Front%20de%20mer-half.jpg"
+    },
+    {
+        ar: "ميناء وهران",
+        fr: "Port d'Oran",
+        en: "Port of Oran",
+        image: "https://commons.wikimedia.org/wiki/Special:FilePath/Oran%20%2C%20le%20port%20(14703481809).jpg"
+    },
+    {
+        ar: "حي سيدي الهواري",
+        fr: "Sidi El Houari",
+        en: "Sidi El Houari",
+        image: "https://commons.wikimedia.org/wiki/Special:FilePath/Sidi%20houari.jpg"
+    },
+    {
+        ar: "مسجد الباشا",
+        fr: "Mosquée du Pacha",
+        en: "Pasha Mosque",
+        image: "https://commons.wikimedia.org/wiki/Special:FilePath/Mosque%20Bey%20Oran.jpg"
+    },
+    {
+        ar: "إطلالة مدينة وهران",
+        fr: "Vue d'Oran",
+        en: "View of Oran",
+        image: "https://commons.wikimedia.org/wiki/Special:FilePath/Vue%20d'Oran%2001.jpg"
+    },
+    {
+        ar: "جبل مرجاجو",
+        fr: "Mont Murdjadjo",
+        en: "Mount Murdjadjo",
+        image: "https://commons.wikimedia.org/wiki/Special:FilePath/Sommet%20du%20Murdjajo,%20Oran.jpg"
+    },
+    {
+        ar: "ساحة أول نوفمبر",
+        fr: "Place du 1er Novembre",
+        en: "1st November Square",
+        image: "https://commons.wikimedia.org/wiki/Special:FilePath/Oran%20paysages.jpg"
+    }
+],
+
+    
+hotels: [
+    {
+        ar: "فندق رويال",
+        fr: "Royal Hotel Oran",
+        en: "Royal Hotel Oran",
+        image: "https://m.ahstatic.com/is/image/accorhotels/aja_p_1162-69:4by3?dpr=on,1.5&fmt=jpg&hei=251&wid=335",
+        description: {
+            ar: "فندق فاخر في وسط وهران يتميز بطابعه التاريخي وتصميمه الأنيق.",
+            fr: "Un hôtel luxueux au centre d'Oran, connu pour son histoire et son élégance.",
+            en: "A luxury hotel in central Oran, known for its history and elegance."
+        }
+    },
+    {
+        ar: "فندق لو ميريديان",
+        fr: "Le Méridien Oran",
+        en: "Le Méridien Oran",
+        image: "https://lh3.googleusercontent.com/grass-cs/AABkmLeFooGOlm029rAcsbiBojbInfmzwQIGSIcLpTf1sZ72Af3ch91VLBgUmCc9f6lng_miXEAN8KBmteHtIgXHpvjyHwzCyHo7sM_xfI0G1bci32HKm6PSucIly_96YcdZpgcba2HpsC10PHs=w408-h272-k-no",
+        description: {
+            ar: "فندق راقٍ ومركز للمؤتمرات يوفر غرفاً وأجنحة ومرافق متنوعة.",
+            fr: "Un hôtel élégant et centre de conventions proposant des chambres, suites et plusieurs installations.",
+            en: "An elegant hotel and convention centre offering rooms, suites and various facilities."
+        }
+    },
+    {
+        ar: "فندق فور بوينتس باي شيراتون",
+        fr: "Four Points by Sheraton Oran",
+        en: "Four Points by Sheraton Oran",
+        image: "https://cache.marriott.com/content/dam/marriott-renditions/ORNFP/ornfp-exterior-3064-hor-clsc.jpg?downsize=1336px%3A%2A&interpolation=progressive-bilinear&output-quality=70",
+        description: {
+            ar: "فندق عصري بإطلالة على البحر ومسبح على السطح ومرافق للراحة.",
+            fr: "Un hôtel moderne avec vue sur la mer, piscine sur le toit et installations de détente.",
+            en: "A modern hotel with sea views, a rooftop pool and relaxation facilities."
+        }
+    },
+    {
+        ar: "فندق فور بوينتس - الاستقبال",
+        fr: "Four Points - Réception",
+        en: "Four Points - Reception",
+        image: "https://cache.marriott.com/content/dam/marriott-renditions/ORNFP/ornfp-reception-desk-3061-hor-clsc.jpg?downsize=1336px%3A%2A&interpolation=progressive-bilinear&output-quality=70",
+        description: {
+            ar: "صورة من داخل استقبال الفندق وتصميمه الداخلي.",
+            fr: "Une vue de la réception et de la décoration intérieure de l'hôtel.",
+            en: "A view of the hotel's reception and interior design."
+        }
+    },
+    {
+        ar: "فندق باي وهران",
+        fr: "Bay Oran",
+        en: "Bay Oran",
+        image: "https://lh3.googleusercontent.com/grass-cs/AABkmLcZXxQNKYdKFZFW7sNyRuJLkHMIHmfu7RnDTKbUyaeoIjrU3DJPyjLAbLg_BzXo4VQIlyEW0qFbaNZZqd87hpOCAZqytKZVC8FrfM1SvF5Na80faPir-VOW8yRaPWvwR_sUKadA=w427-h240-k-no",
+        description: {
+            ar: "فندق يقع على الطريق الساحلي في وهران.",
+            fr: "Un hôtel situé sur la route côtière d'Oran.",
+            en: "A hotel located along Oran's coastal road."
+        }
+    },
+    {
+        ar: "فندق شيراتون وهران",
+        fr: "Sheraton Oran",
+        en: "Sheraton Oran",
+        image: "https://commons.wikimedia.org/wiki/Special:FilePath/L%27H%C3%B4tel%20Sheraton%20(Oran%20-%20Alg%C3%A9rie).jpg",
+        description: {
+            ar: "فندق معروف في وهران يتميز بمبناه العصري وموقعه الساحلي.",
+            fr: "Un hôtel connu à Oran, remarquable par son bâtiment moderne et son emplacement côtier.",
+            en: "A well-known Oran hotel with modern architecture and a coastal location."
+        }
+    },
+    {
+        ar: "فندق رودينا",
+        fr: "Hotel Rodina",
+        en: "Rodina Hotel",
+        image: "https://lh3.googleusercontent.com/grass-cs/AABkmLceLFRlPQkLiAAtYV6kxfcO0yYrhOSYvL26p_99c4adUOMYjHLsE87F6jjtjdCTCj_HBCOE6HhKk5Gq2pEkpVXtkDVeHHaeoaoGEFo-j4ZLKEJJqmugyb0K7-Nj9lBXlImsMcR_=w408-h544-k-no",
+        description: {
+            ar: "فندق في منطقة السانية بوهران.",
+            fr: "Un hôtel situé dans la région d'Es-Senia à Oran.",
+            en: "A hotel located in the Es-Senia area of Oran."
+        }
+    },
+    {
+        ar: "فندق ليبرتي",
+        fr: "Hôtel Liberté",
+        en: "Liberté Hotel",
+        image: "https://lh3.googleusercontent.com/grass-cs/AABkmLcLh1pPFczQdJvf3k6v8v_nYbG69d0t33qgkScTPnP20toK6cwWDsjfvP0cCy43ExQN-3nvapBEQiq1UqEyDehJUo9Uq_hLdVhBixUs3wgGVDdNYKyKScjTFGUaVE2ECABG5t1EDQWS8zgQ=w408-h544-k-no",
+        description: {
+            ar: "فندق في منطقة USTO بوهران.",
+            fr: "Un hôtel situé dans le quartier USTO à Oran.",
+            en: "A hotel located in the USTO area of Oran."
+        }
+    },
+    {
+        ar: "فندق بلازا",
+        fr: "Hôtel Plaza Oran",
+        en: "Plaza Hotel Oran",
+        image: "https://lh3.googleusercontent.com/grass-cs/AABkmLe0B5wI3c-DEJ2r1gu8khhW1r1ZcSCVzpfWBY5c99261dW4I1YIy5Gks3I0A8mvvo0ja8S1PbtxpTT7AX6iG67Opg1C8wMxa1MYbpCgpVxlwK17Hv9aepdD5cynrd9UWukND7lFEw=w408-h271-k-no",
+        description: {
+            ar: "فندق في منطقة الصخور بوهران.",
+            fr: "Un hôtel situé dans le quartier des Falaises à Oran.",
+            en: "A hotel located in the Falaises area of Oran."
+        }
+    },
+   
+]
+
+},
+
+    
+
+constantine: {
+    name: {
+        ar: "قسنطينة",
+        fr: "Constantine",
+        en: "Constantine"
+    },
+
+    intro: {
+        ar: "اكتشفي قسنطينة، مدينة الجسور المعلقة، حيث يلتقي التاريخ العريق بجمال الطبيعة والهندسة المعمارية.",
+        fr: "Découvrez Constantine, la ville des ponts suspendus, où l'histoire rencontre la beauté naturelle et architecturale.",
+        en: "Discover Constantine, the city of hanging bridges, where ancient history meets natural beauty and architecture."
+    },
+
+    description: {
+        ar: "تقع قسنطينة في شرق الجزائر، وتشتهر بجسورها المعلقة التي تربط بين ضفتي وادي الرمال العميق. تتميز بتاريخها العريق ومعالمها الأثرية وقصورها ومساجدها، وتعتبر من أجمل المدن الجزائرية.",
+        fr: "Située dans l'est de l'Algérie, Constantine est célèbre pour ses ponts suspendus qui relient les deux rives des gorges du Rhumel. Elle possède un riche patrimoine historique, architectural et culturel.",
+        en: "Located in eastern Algeria, Constantine is famous for its hanging bridges connecting the two sides of the deep Rhumel Gorge. It has a rich historical, architectural and cultural heritage."
+    },
+
+    places: [
+        {
+            ar: "جسر سيدي مسيد",
+            fr: "Pont de Sidi M'Cid",
+            en: "Sidi M'Cid Bridge",
+            image: "https://upload.wikimedia.org/wikipedia/commons/5/5a/Pont_de_Sidi_M%27Cid_04.jpg",
+            description: {
+                ar: "من أشهر جسور قسنطينة، يتميز بارتفاعه الشاهق وإطلالته الرائعة على وادي الرمال.",
+                fr: "L'un des ponts les plus célèbres de Constantine, remarquable par sa hauteur et sa vue sur les gorges du Rhumel.",
+                en: "One of Constantine's most famous bridges, known for its great height and spectacular views of the Rhumel Gorge."
+            }
+        },
+        {
+            ar: "جسر ملاح سليمان",
+            fr: "Passerelle Mellah Slimane",
+            en: "Mellah Slimane Footbridge",
+            image: "https://upload.wikimedia.org/wikipedia/commons/0/00/Passerelle_Mellah-Slimane_01.jpg",
+            description: {
+                ar: "جسر مخصص للمشاة يربط أجزاء من المدينة القديمة ويوفر إطلالة جميلة على الوادي.",
+                fr: "Une passerelle piétonne reliant plusieurs parties de la vieille ville et offrant une belle vue sur les gorges.",
+                en: "A pedestrian bridge connecting parts of the old city and offering beautiful views of the gorge."
+            }
+        },
+        {
+            ar: "جسر باب القنطرة",
+            fr: "Pont El Kantara",
+            en: "El Kantara Bridge",
+            image: "https://upload.wikimedia.org/wikipedia/commons/5/51/Pont_El_Kantara_%28Constantine%29.jpg",
+            description: {
+                ar: "من الجسور التاريخية المعروفة في قسنطينة، يربط بين أحياء المدينة ويتميز بتصميمه المعماري.",
+                fr: "Un pont historique connu de Constantine, reliant plusieurs quartiers avec une architecture remarquable.",
+                en: "A well-known historic bridge in Constantine, connecting different districts with distinctive architecture."
+            }
+        },
+        {
+            ar: "جسر الشلالات",
+            fr: "Pont des Chutes",
+            en: "Waterfalls Bridge",
+            image: "https://upload.wikimedia.org/wikipedia/commons/0/0b/Pont_des_Chutes_%28Constantine%29_02.jpg",
+            description: {
+                ar: "معلم معماري مميز يطل على مناظر طبيعية جميلة في منطقة وادي الرمال.",
+                fr: "Un ouvrage architectural remarquable offrant de belles vues sur les paysages des gorges du Rhumel.",
+                en: "A remarkable architectural landmark overlooking the beautiful landscapes of the Rhumel Gorge."
+            }
+        },
+        {
+            ar: "قصر أحمد باي",
+            fr: "Palais Ahmed Bey",
+            en: "Ahmed Bey Palace",
+            image: "https://upload.wikimedia.org/wikipedia/commons/4/45/Ahmed_Bey_Palace_06.jpg",
+            description: {
+                ar: "قصر تاريخي يعود إلى العهد العثماني، يتميز بالزخارف الإسلامية والأعمدة والساحات الجميلة.",
+                fr: "Un palais historique de l'époque ottomane, célèbre pour ses décorations islamiques, ses colonnes et ses magnifiques cours.",
+                en: "A historic Ottoman-era palace famous for its Islamic decorations, columns and beautiful courtyards."
+            }
+        },
+        {
+            ar: "مسجد الأمير عبد القادر",
+            fr: "Mosquée Émir Abdelkader",
+            en: "Emir Abdelkader Mosque",
+            image: "https://upload.wikimedia.org/wikipedia/commons/3/37/Emir_Abdelkader_Mosque_01.jpg",
+            description: {
+                ar: "من أكبر المساجد في الجزائر، يتميز بمآذنه العالية وقبته الكبيرة وزخارفه الإسلامية الرائعة.",
+                fr: "L'une des plus grandes mosquées d'Algérie, remarquable par ses hauts minarets, son grand dôme et ses décorations islamiques.",
+                en: "One of Algeria's largest mosques, known for its tall minarets, large dome and beautiful Islamic decorations."
+            }
+        },
+        {
+            ar: "متحف سيرتا",
+            fr: "Musée national Cirta",
+            en: "Cirta National Museum",
+            image: "https://upload.wikimedia.org/wikipedia/commons/8/81/Mus%C3%A9e_national_Cirta_01.jpg",
+            description: {
+                ar: "متحف تاريخي يعرض قطعاً أثرية ومجموعات فنية تعكس تاريخ مدينة قسنطينة والحضارات التي مرت بها.",
+                fr: "Un musée historique présentant des objets archéologiques et des collections artistiques retraçant l'histoire de Constantine.",
+                en: "A historical museum displaying archaeological objects and art collections that reflect Constantine's history."
+            }
+        },
+        {
+            ar: "نصب الأموات",
+            fr: "Monument aux Morts",
+            en: "Monument to the Dead",
+            image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Monument_aux_morts_%28Constantine%29.jpg/1280px-Monument_aux_morts_%28Constantine%29.jpg",
+            description: {
+                ar: "معلم تاريخي يقع على مرتفع يطل على المدينة، ويتميز بإطلالته الواسعة على قسنطينة.",
+                fr: "Un monument historique situé sur une hauteur, offrant une vue panoramique sur la ville.",
+                en: "A historic monument located on a hill, offering panoramic views over the city."
+            }
+        },
+        {
+            ar: "المدينة القديمة",
+            fr: "Vieille ville de Constantine",
+            en: "Old Town of Constantine",
+            image: "https://upload.wikimedia.org/wikipedia/commons/3/35/Vue_de_Constantine_02.jpg",
+            description: {
+                ar: "منطقة تاريخية تتميز بالأزقة الضيقة والأسواق التقليدية والمباني القديمة التي تحافظ على طابع المدينة الأصيل.",
+                fr: "Un quartier historique connu pour ses ruelles étroites, ses marchés traditionnels et ses anciens bâtiments.",
+                en: "A historic district known for its narrow streets, traditional markets and old buildings."
+            }
+        },
+        {
+            ar: "جبل الوحش",
+            fr: "Djebel El Ouahch",
+            en: "Djebel El Ouahch",
+            image: "https://upload.wikimedia.org/wikipedia/commons/8/89/Djebel_El_Ouahch_Constantine.jpg",
+            description: {
+                ar: "منطقة طبيعية خضراء تشتهر بالغابات والهواء النقي والمساحات المناسبة للتنزه والاسترخاء.",
+                fr: "Un espace naturel verdoyant connu pour ses forêts, son air pur et ses lieux de promenade.",
+                en: "A green natural area known for its forests, fresh air and relaxing walking spaces."
+            }
+        }
+    ],
+
+    hotels: [
+        {
+            ar: "فندق ماريوت قسنطينة",
+            fr: "Constantine Marriott Hotel",
+            en: "Constantine Marriott Hotel",
+            image: "https://media.architonic.com/p-on/5104847/content/marriott-constantine_content_5de05959.jpeg",
+            description: {
+                ar: "فندق راقٍ يوفر إقامة مريحة ومرافق متنوعة وإطلالات جميلة على المدينة.",
+                fr: "Un hôtel haut de gamme offrant un séjour confortable, diverses installations et de belles vues sur la ville.",
+                en: "An upscale hotel offering comfortable accommodation, various facilities and beautiful city views."
+            }
+        },
+        {
+            ar: "فندق نوفوتيل قسنطينة",
+            fr: "Novotel Constantine",
+            en: "Novotel Constantine",
+            image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/25/0a/25/bb/caption.jpg?h=-1&s=1&w=1200",
+            description: {
+                ar: "فندق يقع في وسط المدينة، مناسب للزوار الراغبين في الاقتراب من المرافق والخدمات.",
+                fr: "Un hôtel situé au centre-ville, adapté aux visiteurs souhaitant être proches des services et des commodités.",
+                en: "A hotel located in the city center, suitable for visitors who want to stay close to local services and amenities."
+            }
+        },
+        {
+            ar: "فندق إيبس قسنطينة",
+            fr: "ibis Constantine",
+            en: "ibis Constantine",
+            image: "https://d2v83xlvgxf4d8.cloudfront.net/hotel-img/1d425765-39d1-4b67-a8c7-0a28d0ded747/nl-asset-prod-1d425765-39d1-4b67-a8c7-0a28d0ded747-1699889714215-0-72624252.25684984.png",
+            description: {
+                ar: "فندق عملي يوفر إقامة مريحة وخدمات أساسية للزوار والمسافرين.",
+                fr: "Un hôtel pratique proposant un hébergement confortable et des services essentiels aux voyageurs.",
+                en: "A practical hotel offering comfortable accommodation and essential services for visitors and travelers."
+            }
+        },
+        {
+            ar: "فندق سيرتا الكبير",
+            fr: "Grand Hôtel Cirta",
+            en: "Grand Hotel Cirta",
+            image: "https://www.aps.dz/fr/assets/article/9947b6bd9e1cd796265d2872310785ea.webp",
+            description: {
+                ar: "فندق تاريخي معروف في قلب قسنطينة، يتميز بموقعه القريب من وسط المدينة.",
+                fr: "Un hôtel historique bien connu au cœur de Constantine, apprécié pour sa proximité avec le centre-ville.",
+                en: "A well-known historic hotel in the heart of Constantine, appreciated for its location near the city center."
+            }
+        },
+        {
+            ar: "فندق الباي",
+            fr: "El Bey Hotel",
+            en: "El Bey Hotel",
+            image: "https://cdn.tripinafrica.com/844x415/places/el-bey-hotel-constantine-1740433237.jpg",
+            description: {
+                ar: "فندق يوفر إقامة للزوار والمسافرين في قسنطينة مع خدمات فندقية متنوعة.",
+                fr: "Un hôtel proposant un hébergement aux visiteurs et voyageurs à Constantine avec divers services hôteliers.",
+                en: "A hotel offering accommodation for visitors and travelers in Constantine with various hotel services."
+            }
+        }
+    ]
+},
+
+    
+tlemcen: {
+    name: {
+        ar: "تلمسان",
+        fr: "Tlemcen",
+        en: "Tlemcen"
+    },
+
+    intro: {
+        ar: "اكتشفي تلمسان، لؤلؤة المغرب العربي ومدينة التاريخ والحضارة والطبيعة.",
+        fr: "Découvrez Tlemcen, la perle du Maghreb, ville d'histoire, de culture et de nature.",
+        en: "Discover Tlemcen, the Pearl of the Maghreb, a city of history, culture and nature."
+    },
+
+    description: {
+        ar: "تقع تلمسان في غرب الجزائر، وتشتهر بتاريخها العريق وعمارتها الإسلامية الأندلسية وحدائقها الجميلة وشلالاتها وكهوفها الطبيعية. إنها وجهة تجمع بين التراث والطبيعة.",
+        fr: "Située à l'ouest de l'Algérie, Tlemcen est célèbre pour son histoire, son architecture islamique andalouse, ses jardins, ses cascades et ses grottes naturelles.",
+        en: "Located in western Algeria, Tlemcen is famous for its rich history, Andalusian Islamic architecture, beautiful gardens, waterfalls and natural caves."
+    },
+
+    places: [
+        {
+            ar: "قصر المشور",
+            fr: "Palais El Mechouar",
+            en: "El Mechouar Palace",
+            image: "https://office-tourisme-tlemcen.dz/images/m3.jpg",
+            description: {
+                ar: "قصر تاريخي يعود إلى العهد الزياني، وكان مقراً لحكام تلمسان.",
+                fr: "Un palais historique de l'époque zianide, ancienne résidence des souverains de Tlemcen.",
+                en: "A historic Zianid-era palace that once served as the residence of Tlemcen's rulers."
+            }
+        },
+        {
+            ar: "منصورة",
+            fr: "Mansourah",
+            en: "Mansourah",
+            image: "https://office-tourisme-tlemcen.dz/images/m21.jpg",
+            description: {
+                ar: "موقع أثري تاريخي يضم بقايا الأسوار والمسجد ومئذنة منصورة الشهيرة.",
+                fr: "Un site archéologique historique comprenant des remparts, une mosquée et le célèbre minaret de Mansourah.",
+                en: "A historic archaeological site featuring ancient walls, a mosque and the famous Mansourah minaret."
+            }
+        },
+        {
+            ar: "هضبة لالة ستي",
+            fr: "Plateau de Lalla Setti",
+            en: "Lalla Setti Plateau",
+            image: "https://office-tourisme-tlemcen.dz/images/m22.jpg",
+            description: {
+                ar: "منطقة سياحية مرتفعة توفر إطلالة بانورامية رائعة على مدينة تلمسان.",
+                fr: "Un site touristique en hauteur offrant une magnifique vue panoramique sur Tlemcen.",
+                en: "A scenic highland destination offering magnificent panoramic views of Tlemcen."
+            }
+        },
+        {
+            ar: "شلالات الوريط",
+            fr: "Cascades d'El Ourit",
+            en: "El Ourit Waterfalls",
+            image: "https://dta-tlemcen.dz/ressources/fichiers_produits/fichier_produit_336.jpg",
+            description: {
+                ar: "من أجمل المواقع الطبيعية في تلمسان، تتميز بالمناظر الجبلية والخضرة والشلالات.",
+                fr: "L'un des plus beaux sites naturels de Tlemcen, avec ses montagnes, sa verdure et ses cascades.",
+                en: "One of Tlemcen's most beautiful natural sites, featuring mountains, greenery and waterfalls."
+            }
+        },
+        {
+            ar: "مغارة بني عاد",
+            fr: "Grottes de Béni Add",
+            en: "Beni Add Caves",
+            image: "https://office-tourisme-tlemcen.dz/images/m20.jpg",
+            description: {
+                ar: "مغارات طبيعية مذهلة تضم الصواعد والنوازل والتشكيلات الصخرية الجميلة.",
+                fr: "Des grottes naturelles impressionnantes avec des stalactites et des stalagmites.",
+                en: "Impressive natural caves featuring beautiful stalactites, stalagmites and rock formations."
+            }
+        },
+        {
+            ar: "المسجد الكبير",
+            fr: "Grande Mosquée de Tlemcen",
+            en: "Great Mosque of Tlemcen",
+            image: "https://office-tourisme-tlemcen.dz/images/m1.jpg",
+            description: {
+                ar: "من أبرز المعالم الإسلامية التاريخية، يتميز بفن معماري أندلسي وزخارف رائعة.",
+                fr: "Un important monument islamique historique caractérisé par son architecture andalouse et ses magnifiques décorations.",
+                en: "An important historic Islamic monument known for its Andalusian architecture and beautiful decorations."
+            }
+        },
+        {
+            ar: "مسجد سيدي بومدين",
+            fr: "Mosquée de Sidi Boumediene",
+            en: "Sidi Boumediene Mosque",
+            image: "https://office-tourisme-tlemcen.dz/images/m12.jpg",
+            description: {
+                ar: "مسجد تاريخي يقع في العباد، ويتميز بمدخله المزخرف وفنونه الإسلامية.",
+                fr: "Une mosquée historique située à El Eubbad, célèbre pour son entrée décorée et son art islamique.",
+                en: "A historic mosque in El Eubbad, famous for its decorated entrance and Islamic art."
+            }
+        },
+        {
+            ar: "مسجد سيدي الحلوي",
+            fr: "Mosquée de Sidi Haloui",
+            en: "Sidi Haloui Mosque",
+            image: "https://office-tourisme-tlemcen.dz/images/m2.jpg",
+            description: {
+                ar: "معلم ديني تاريخي يتميز بمئذنته الجميلة وسقفه الخشبي التقليدي.",
+                fr: "Un monument religieux historique connu pour son beau minaret et son plafond traditionnel en bois.",
+                en: "A historic religious monument known for its beautiful minaret and traditional wooden ceiling."
+            }
+        },
+        {
+            ar: "مسجد سيدي بلحسن",
+            fr: "Mosquée de Sidi Bel Hassan",
+            en: "Sidi Bel Hassan Mosque",
+            image: "https://office-tourisme-tlemcen.dz/images/m8.jpg",
+            description: {
+                ar: "مسجد أثري يتميز بزخارفه المعمارية ومئذنته الأنيقة.",
+                fr: "Une ancienne mosquée remarquable par ses décorations architecturales et son élégant minaret.",
+                en: "An ancient mosque distinguished by its architectural decorations and elegant minaret."
+            }
+        },
+        {
+            ar: "مدرسة تلمسان",
+            fr: "La Médersa",
+            en: "The Medersa",
+            image: "https://office-tourisme-tlemcen.dz/images/m7.jpg",
+            description: {
+                ar: "مبنى تاريخي بطراز معماري عربي أندلسي، يضم اليوم متحفاً للآثار.",
+                fr: "Un bâtiment historique de style arabo-andalou qui abrite aujourd'hui un musée archéologique.",
+                en: "A historic Arab-Andalusian building that now houses an archaeological museum."
+            }
+        },
+        {
+            ar: "دار الحديث",
+            fr: "Dar El Hadith",
+            en: "Dar El Hadith",
+            image: "https://office-tourisme-tlemcen.dz/images/m6.jpg",
+            description: {
+                ar: "صرح علمي وتاريخي افتتح سنة 1937، وله مكانة مهمة في تاريخ الحركة العلمية.",
+                fr: "Un établissement historique inauguré en 1937, important dans l'histoire de l'enseignement.",
+                en: "A historic institution inaugurated in 1937, important in the history of education."
+            }
+        },
+        {
+            ar: "الحوض الكبير",
+            fr: "Le Grand Bassin",
+            en: "The Grand Basin",
+            image: "https://office-tourisme-tlemcen.dz/images/m9.jpg",
+            description: {
+                ar: "موقع تاريخي وحديقة جميلة توفر فضاءً للاسترخاء والتنزه.",
+                fr: "Un site historique et un beau jardin offrant un espace de détente et de promenade.",
+                en: "A historic site and beautiful garden offering a relaxing place for walks."
+            }
+        },
+        {
+            ar: "حديقة الحرتون",
+            fr: "Jardin d'El Hartoun",
+            en: "El Hartoun Garden",
+            image: "https://office-tourisme-tlemcen.dz/images/m10.jpg",
+            description: {
+                ar: "فضاء أخضر جميل يضم الأشجار والنباتات ويوفر أجواء هادئة.",
+                fr: "Un bel espace vert avec des arbres et des plantes dans une atmosphère paisible.",
+                en: "A beautiful green space with trees and plants in a peaceful atmosphere."
+            }
+        },
+        {
+            ar: "القيصرية",
+            fr: "La Kissaria",
+            en: "La Kissaria",
+            image: "https://office-tourisme-tlemcen.dz/images/m11.jpg",
+            description: {
+                ar: "حي تجاري قديم يشتهر بالأسواق التقليدية والصناعات والحرف المحلية.",
+                fr: "Un ancien quartier commercial connu pour ses marchés traditionnels et son artisanat.",
+                en: "An old commercial district known for its traditional markets and local crafts."
+            }
+        },
+        {
+            ar: "باب القرمادين",
+            fr: "Bab El Karmadine",
+            en: "Bab El Karmadine",
+            image: "https://office-tourisme-tlemcen.dz/images/m15.jpg",
+            description: {
+                ar: "أحد الأبواب التاريخية القديمة التي كانت جزءاً من أسوار مدينة تلمسان.",
+                fr: "Une ancienne porte historique faisant partie des remparts de Tlemcen.",
+                en: "An ancient historic gate that formed part of Tlemcen's city walls."
+            }
+        },
+        {
+            ar: "باب الخميس",
+            fr: "Bab El Khemis",
+            en: "Bab El Khemis",
+            image: "https://office-tourisme-tlemcen.dz/images/m16.jpg",
+            description: {
+                ar: "معلم أثري يعود إلى الفترة المرينية ويتميز ببنائه التقليدي.",
+                fr: "Un monument archéologique de l'époque mérinide remarquable par sa construction traditionnelle.",
+                en: "An archaeological monument from the Marinid period, known for its traditional construction."
+            }
+        },
+        {
+            ar: "ضريح الأميرة",
+            fr: "Tombeau de la Princesse",
+            en: "Princess Tomb",
+            image: "https://office-tourisme-tlemcen.dz/images/m17.jpg",
+            description: {
+                ar: "موقع أثري قديم يتميز بتصميمه المعماري التقليدي وقبته التاريخية.",
+                fr: "Un ancien site archéologique remarquable par son architecture traditionnelle et sa coupole.",
+                en: "An ancient archaeological site distinguished by its traditional architecture and historic dome."
+            }
+        },
+        {
+            ar: "مرسى بن مهيدي",
+            fr: "Marsa Ben M'Hidi",
+            en: "Marsa Ben M'Hidi",
+            image: "https://office-tourisme-tlemcen.dz/images/m23.jpg",
+            description: {
+                ar: "من أشهر الشواطئ في ولاية تلمسان، يتميز برماله الذهبية ومياهه الزرقاء.",
+                fr: "L'une des plages les plus célèbres de la wilaya de Tlemcen, connue pour son sable doré et ses eaux bleues.",
+                en: "One of the most famous beaches in Tlemcen Province, known for its golden sand and blue waters."
+            }
+        },
+        {
+            ar: "مئذنة أغادير",
+            fr: "Minaret d'Agadir",
+            en: "Agadir Minaret",
+            image: "https://office-tourisme-tlemcen.dz/images/m5.jpg",
+            description: {
+                ar: "مئذنة تاريخية تعود إلى العصور الإسلامية الأولى وتعد من المعالم الأثرية للمدينة.",
+                fr: "Un minaret historique datant des premières périodes islamiques et faisant partie du patrimoine de la ville.",
+                en: "A historic minaret dating from the early Islamic periods and forming part of the city's heritage."
+            }
+        },
+        {
+            ar: "متحف تلمسان",
+            fr: "Musée de Tlemcen",
+            en: "Tlemcen Museum",
+            image: "https://office-tourisme-tlemcen.dz/images/m4.jpg",
+            description: {
+                ar: "فضاء ثقافي للتعرف على تاريخ المنطقة وتراثها وآثارها.",
+                fr: "Un espace culturel pour découvrir l'histoire, le patrimoine et les objets archéologiques de la région.",
+                en: "A cultural space to discover the region's history, heritage and archaeological objects."
+            }
+        },
+        {
+            ar: "غابة لالة ستي",
+            fr: "Forêt de Lalla Setti",
+            en: "Lalla Setti Forest",
+            image: "https://upload.wikimedia.org/wikipedia/commons/b/b2/Cascades_d%27El_Ourit.jpg",
+            description: {
+                ar: "مساحة طبيعية مناسبة للتنزه والاستمتاع بالهواء النقي والمناظر الخضراء.",
+                fr: "Un espace naturel idéal pour les promenades et pour profiter de l'air pur et des paysages verdoyants.",
+                en: "A natural area ideal for walking and enjoying fresh air and green scenery."
+            }
+        }
+    ],
+
+    hotels: [
+        {
+            ar: "فندق الزيانيين",
+            fr: "Hôtel Les Zianides",
+            en: "Les Zianides Hotel",
+            image: "https://ik.imagekit.io/tvlk/apr-asset/TzEv3ZUmG4-4Dz22hvmO9NUDzw1DGCIdWl4oPtKumOg%3D/lodging/14000000/13270000/13268700/13268635/8bba6bdb_z.jpg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1280%2Ch-720",
+            description: {
+                ar: "فندق معروف في وسط تلمسان يوفر إقامة مريحة ومرافق متنوعة ومسبحاً.",
+                fr: "Un hôtel connu au centre de Tlemcen proposant un séjour confortable et une piscine.",
+                en: "A well-known hotel in central Tlemcen offering comfortable accommodation and a swimming pool."
+            }
+        },
+        {
+            ar: "فندق إيبس",
+            fr: "Ibis Tlemcen",
+            en: "Ibis Tlemcen",
+            image: "https://www.hotelscombined.com/himg/b2/ff/a5/ice-408717-9f0fee-077963.jpg",
+            description: {
+                ar: "فندق عصري يقع في شارع الكيفان ويوفر خدمات إقامة عملية.",
+                fr: "Un hôtel moderne situé sur le boulevard El Kiffane offrant un hébergement pratique.",
+                en: "A modern hotel on Boulevard El Kiffane offering practical accommodation."
+            }
+        },
+        {
+            ar: "فندق ألكازار (رينيسانس سابقاً)",
+            fr: "Alcazar Tlemcen",
+            en: "Alcazar Tlemcen",
+            image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2e/ac/19/1a/exterior.jpg?h=800&s=1&w=1400",
+            description: {
+                ar: "فندق سياحي فاخر يقع في هضبة لالة ستي ويتميز بإطلالاته على المدينة.",
+                fr: "Un hôtel touristique situé sur le plateau de Lalla Setti, avec de belles vues sur la ville.",
+                en: "A luxury hotel on the Lalla Setti Plateau with beautiful views over the city."
+            }
+        },
+        {
+            ar: "فندق أغادير",
+            fr: "Hôtel Agadir",
+            en: "Agadir Hotel",
+            image: "https://www.algerie-monde.com/hotels/tlemcen/agadir/hotel-agadir-tlemcen.jpg",
+            description: {
+                ar: "فندق يقع في وسط مدينة تلمسان ويوفر خدمات إقامة للزوار.",
+                fr: "Un hôtel situé au centre de Tlemcen proposant des services d'hébergement.",
+                en: "A hotel in central Tlemcen offering accommodation services."
+            }
+        },
+        {
+            ar: "فندق ريلاكس",
+            fr: "Hôtel Relax",
+            en: "Relax Hotel",
+            image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0a/a5/88/0d/entree-de-l-htel.jpg?h=-1&s=1&w=900",
+            description: {
+                ar: "فندق يوفر أجواء هادئة ومسبحاً وحديقة مناسبة للاسترخاء.",
+                fr: "Un hôtel offrant une atmosphère calme, une piscine et un jardin agréable.",
+                en: "A hotel offering a peaceful atmosphere, a swimming pool and a pleasant garden."
+            }
+        },
+        {
+            ar: "فندق زيري",
+            fr: "Hôtel Ziri",
+            en: "Ziri Hotel",
+            image: "https://www.algerie-monde.com/hotels/ghazaouet/ziri/hotel-ziri-ghazaouet.jpg",
+            description: {
+                ar: "فندق في مدينة الغزوات التابعة لولاية تلمسان، يتميز بموقعه القريب من البحر.",
+                fr: "Un hôtel à Ghazaouet, dans la wilaya de Tlemcen, situé près de la mer.",
+                en: "A hotel in Ghazaouet, Tlemcen Province, located near the sea."
+            }
+        },
+        {
+            ar: "فندق لا بيرل",
+            fr: "Hôtel La Perle",
+            en: "La Perle Hotel",
+            image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/15/9c/54/17/hotel-la-perle-tlemcen.jpg?h=500&s=1&w=500",
+            description: {
+                ar: "فندق في مدينة تلمسان يتميز بموقعه داخل المدينة وغرفه المريحة.",
+                fr: "Un hôtel à Tlemcen apprécié pour son emplacement en ville et ses chambres confortables.",
+                en: "A Tlemcen hotel appreciated for its city location and comfortable rooms."
+            }
+        }
+    ]
+},
+
+    
+
+   
+ghardaia: {
+    name: {
+        ar: "غرداية",
+        fr: "Ghardaïa",
+        en: "Ghardaia"
+    },
+
+    intro: {
+        ar: "اكتشفي غرداية، جوهرة الصحراء الجزائرية ومدينة القصور العريقة.",
+        fr: "Découvrez Ghardaïa, la perle du désert algérien et la ville des anciens ksour.",
+        en: "Discover Ghardaia, the jewel of the Algerian Sahara and the city of ancient ksour."
+    },
+
+    description: {
+        ar: "تقع غرداية في قلب وادي مزاب، وتتميز بعمارتها التقليدية الفريدة وقصورها التاريخية وأسواقها الشعبية وواحات النخيل. وهي وجهة رائعة لاكتشاف التراث المزابي والحياة الصحراوية.",
+        fr: "Située au cœur de la vallée du M'Zab, Ghardaïa se distingue par son architecture traditionnelle, ses ksour historiques, ses marchés populaires et ses palmeraies.",
+        en: "Located in the heart of the M'Zab Valley, Ghardaia is known for its traditional architecture, historic ksour, lively markets and palm groves."
+    },
+
+    places: [
+
+        {
+            ar: "قصر غرداية",
+            fr: "Ksar de Ghardaïa",
+            en: "Ksar of Ghardaia",
+
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Ksar_Gharda%C3%AFa_08.jpg",
+
+            description: {
+                ar: "يعد من أشهر القصور التاريخية في وادي مزاب، ويتميز بمبانيه المتدرجة وأزقته الضيقة وعماراته التقليدية.",
+                fr: "L'un des ksour historiques les plus célèbres de la vallée du M'Zab, connu pour ses maisons étagées et ses ruelles étroites.",
+                en: "One of the most famous historic ksour in the M'Zab Valley, known for its stepped houses and narrow streets."
+            }
+        },
+
+        {
+            ar: "بني يزقن",
+            fr: "Beni Isguen",
+            en: "Beni Isguen",
+
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Ksar_Beni_Isguen_01.jpg",
+
+            description: {
+                ar: "مدينة تاريخية محاطة بأسوار قديمة، تشتهر بمحافظتها على العادات والتقاليد المزابية وأسواقها التراثية.",
+                fr: "Une ancienne cité fortifiée réputée pour la préservation des traditions mozabites et son patrimoine.",
+                en: "An ancient fortified town known for preserving Mozabite traditions and heritage."
+            }
+        },
+
+        {
+            ar: "سوق غرداية",
+            fr: "Marché de Ghardaïa",
+            en: "Ghardaia Market",
+
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Market_of_Ksar_Gharda%C3%AFa_03.jpg",
+
+            description: {
+                ar: "سوق شعبي يعرض المنتجات التقليدية والصناعات اليدوية والأقمشة والمنتجات المحلية.",
+                fr: "Un marché traditionnel proposant des produits artisanaux, des tissus et des produits locaux.",
+                en: "A traditional market offering handicrafts, fabrics and local products."
+            }
+        },
+
+        {
+            ar: "المسجد الكبير بغرداية",
+            fr: "Grande Mosquée de Ghardaïa",
+            en: "Grand Mosque of Ghardaia",
+
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Grand_Mosque_of_Gharda%C3%AFa_04.jpg",
+
+            description: {
+                ar: "معلم ديني وتاريخي يتميز بطرازه المعماري البسيط والمتناسق مع البيئة الصحراوية.",
+                fr: "Un monument religieux et historique caractérisé par une architecture simple et adaptée à l'environnement saharien.",
+                en: "A religious and historical landmark featuring simple architecture adapted to the Saharan environment."
+            }
+        },
+
+        {
+            ar: "قصر بني يزقن",
+            fr: "Ksar de Beni Isguen",
+            en: "Beni Isguen Ksar",
+
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Ksar_Beni_Isguen_10.jpg",
+
+            description: {
+                ar: "يتميز بأزقته المتعرجة وأبوابه القديمة ومنازله التقليدية التي تعكس تاريخ المجتمع المزابي.",
+                fr: "Il se distingue par ses ruelles sinueuses, ses anciennes portes et ses maisons traditionnelles.",
+                en: "It is known for its winding alleys, old gates and traditional houses reflecting Mozabite heritage."
+            }
+        },
+
+        {
+            ar: "قصر العطف",
+            fr: "Ksar d'El Atteuf",
+            en: "Ksar of El Atteuf",
+
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Ksar_El_Atteuf_02.jpg",
+
+            description: {
+                ar: "من أقدم قصور وادي مزاب، ويشتهر بتاريخه العريق ومعالمه المعمارية التقليدية.",
+                fr: "L'un des plus anciens ksour de la vallée du M'Zab, connu pour son histoire et son architecture traditionnelle.",
+                en: "One of the oldest ksour in the M'Zab Valley, known for its history and traditional architecture."
+            }
+        },
+
+        {
+            ar: "برج بوليلة",
+            fr: "Tour Boulila",
+            en: "Boulila Tower",
+
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Boulila_Tower_02.jpg",
+
+            description: {
+                ar: "معلم تاريخي في منطقة العطف، يعكس الطابع المعماري التقليدي للمنطقة.",
+                fr: "Un monument historique situé dans la région d'El Atteuf, reflétant l'architecture traditionnelle locale.",
+                en: "A historic landmark in the El Atteuf area, reflecting the region's traditional architecture."
+            }
+        },
+
+        {
+            ar: "واحة النخيل",
+            fr: "Palmeraie",
+            en: "Palm Grove",
+
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Palmeraie_Beni_Isguen.jpg",
+
+            description: {
+                ar: "مساحات خضراء وسط البيئة الصحراوية، تضم أشجار النخيل والبساتين وتبرز أهمية الواحات في حياة السكان.",
+                fr: "Un espace verdoyant au milieu du désert, avec des palmiers et des jardins qui illustrent l'importance des oasis.",
+                en: "A green area in the desert with palm trees and gardens, showing the importance of oases in local life."
+            }
+        }
+
+    ],
+
+    hotels: [
+
+        {
+            ar: "فندق دار الضياف",
+            fr: "Hôtel Dareldaif",
+            en: "Dareldaif Hotel",
+
+            image: "https://lh3.googleusercontent.com/grass-cs/AABkmLfAiLOmkkJbZbvL3Q84zyByAfD_Gce1EJuAbJ2nlLroexgL75NzPR-HjWErbPEZe0TYe5wAQ19gx7fw0EezlfcMOVd2nfRmB91spehZO79n-xRcNBMHhVPgXDZcvHY6ji0LMAjc=w408-h544-k-no",
+
+            description: {
+                ar: "فندق تقليدي في غرداية يجمع بين الطابع المعماري المحلي ووسائل الراحة الحديثة، ويوفر غرفاً وخدمات متنوعة.",
+                fr: "Un hôtel traditionnel à Ghardaïa qui associe le charme architectural local au confort moderne.",
+                en: "A traditional hotel in Ghardaia combining local architectural charm with modern comfort."
+            },
+
+            link: "https://dareldiaf.com/"
+        },
+
+        {
+            ar: "فندق بلفيدير",
+            fr: "Hôtel Belvédère",
+            en: "Hotel Belvedere",
+
+            image: "https://lh3.googleusercontent.com/grass-cs/AABkmLcKyWg8i4620wW3uBqtDOiGZ-aXfsoCggU2VOJzKW8tX3Lv-eQKPD2cWum6-g4aznpiwwVfmXt16nlmUXnpzbFH0EKqdfmz3MBPDMzFJCQTYa69ztFF0bt1kHtD-rD4db3yA9mi=w408-h272-k-no",
+
+            description: {
+                ar: "فندق موجود في غرداية، ويمكن إدراجه ضمن خيارات الإقامة عند زيارة المنطقة.",
+                fr: "Un établissement hôtelier situé à Ghardaïa, pouvant faire partie des options d'hébergement lors d'une visite.",
+                en: "A hotel located in Ghardaia that can be considered as an accommodation option when visiting the region."
+            }
+        }
+
+    ]
+},
+
+
+   
+djanet: {
+    name: {
+        ar: "جانت",
+        fr: "Djanet",
+        en: "Djanet"
+    },
+
+    intro: {
+        ar: "اكتشفي جانت، لؤلؤة الطاسيلي، حيث تلتقي الرمال الذهبية بالجبال الصخرية والرسومات القديمة.",
+        fr: "Découvrez Djanet, la perle du Tassili, où les dunes dorées rencontrent les montagnes rocheuses et les peintures anciennes.",
+        en: "Discover Djanet, the pearl of Tassili, where golden dunes meet rocky mountains and ancient rock art."
+    },
+
+    description: {
+        ar: "تقع جانت في الجنوب الشرقي للجزائر، وتعد بوابة الطاسيلي ناجر المصنف ضمن التراث العالمي لليونسكو. تشتهر بالمناظر الصحراوية الخلابة، والكثبان الرملية، والأقواس الصخرية، والرسومات والنقوش الحجرية القديمة، إضافة إلى ثقافة الطوارق الأصيلة.",
+        fr: "Située au sud-est de l'Algérie, Djanet est la porte d'entrée du Tassili n'Ajjer, classé au patrimoine mondial de l'UNESCO. Elle est célèbre pour ses paysages désertiques, ses dunes, ses arches rocheuses et son patrimoine touareg.",
+        en: "Located in southeastern Algeria, Djanet is the gateway to Tassili n'Ajjer, a UNESCO World Heritage site. It is famous for its desert landscapes, sand dunes, rock arches, ancient engravings and Tuareg heritage."
+    },
+
+    places: [
+
+        {
+            ar: "الطاسيلي ناجر",
+            fr: "Tassili n'Ajjer",
+            en: "Tassili n'Ajjer",
+
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Djanet_tassili_n%27ajjers.JPG",
+
+            description: {
+                ar: "من أشهر المواقع الطبيعية والأثرية في الجزائر، يتميز بتكويناته الصخرية العجيبة والرسومات التي تعود إلى آلاف السنين.",
+                fr: "Un site naturel et archéologique exceptionnel, connu pour ses formations rocheuses et ses peintures rupestres millénaires.",
+                en: "An exceptional natural and archaeological site, known for its unusual rock formations and thousands-year-old rock paintings."
+            }
+        },
+
+        {
+            ar: "تادرارت الحمراء",
+            fr: "Tadrart Rouge",
+            en: "Tadrart Rouge",
+
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Route_Tadrart_rouge_Djanet.jpg",
+
+            description: {
+                ar: "منطقة صحراوية ساحرة تشتهر برمالها الحمراء وتشكيلاتها الصخرية الضخمة وألوانها المميزة عند شروق الشمس وغروبها.",
+                fr: "Une région désertique spectaculaire connue pour ses dunes rouges, ses formations rocheuses et ses couleurs au lever et au coucher du soleil.",
+                en: "A spectacular desert region known for its red dunes, huge rock formations and beautiful sunrise and sunset colors."
+            }
+        },
+
+        {
+            ar: "إيسنديلن",
+            fr: "Essendilène",
+            en: "Essendilene",
+
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Djanet_-_Essendil%C3%A8ne_%D8%AC%D8%A7%D9%86%D8%AA_-_%D8%A7%D8%B3%D9%86%D8%AF%D9%8A%D9%84%D9%86_-_panoramio_%281%29.jpg",
+
+            description: {
+                ar: "منطقة طبيعية تتميز بالأودية والممرات الصخرية والنخيل، وتعتبر من الوجهات المميزة لمحبي الاستكشاف والمغامرة.",
+                fr: "Un site naturel remarquable avec des vallées, des passages rocheux et des palmiers, idéal pour les amateurs d'aventure.",
+                en: "A remarkable natural area with valleys, rocky passages and palm trees, ideal for adventure lovers."
+            }
+        },
+
+        {
+            ar: "قصر الميهان",
+            fr: "Ksar El Mihan",
+            en: "El Mihan Ksar",
+
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Djanet_-_Ksar_El_Mihan_%D8%AC%D8%A7%D9%86%D8%AA_-_%D9%82%D8%B5%D8%B1_%D8%A7%D9%84%D9%85%D9%8A%D9%87%D8%A7%D9%86_-_panoramio.jpg",
+
+            description: {
+                ar: "حي قديم من أحياء جانت، يتميز بمبانيه التقليدية وأزقته الضيقة التي تعكس نمط الحياة الصحراوية قديماً.",
+                fr: "Un ancien quartier de Djanet, caractérisé par ses maisons traditionnelles et ses ruelles étroites.",
+                en: "An old district of Djanet, characterized by traditional houses and narrow alleys reflecting ancient desert life."
+            }
+        },
+
+        {
+            ar: "تيكوباوين",
+            fr: "Tikoubaouine",
+            en: "Tikoubaouine",
+
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Canyon_de_Tikoubaouine.JPG",
+
+            description: {
+                ar: "منطقة معروفة بأقواسها وتكويناتها الصخرية الطبيعية المدهشة، وهي من أجمل المواقع لمحبي التصوير الصحراوي.",
+                fr: "Un site célèbre pour ses arches naturelles et ses formations rocheuses impressionnantes, idéal pour la photographie.",
+                en: "A famous site with impressive natural arches and rock formations, perfect for desert photography."
+            }
+        },
+
+        {
+            ar: "سيفار",
+            fr: "Séfar",
+            en: "Sefar",
+
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Sefar_Djanet.jpg",
+
+            description: {
+                ar: "موقع أثري مميز في الطاسيلي ناجر، يشتهر بالرسومات والنقوش الصخرية القديمة التي توثق حياة الإنسان والحيوانات في الصحراء قديماً.",
+                fr: "Un site archéologique remarquable du Tassili n'Ajjer, célèbre pour ses peintures et gravures rupestres anciennes.",
+                en: "A remarkable archaeological site in Tassili n'Ajjer, famous for its ancient rock paintings and engravings."
+            }
+        },
+
+        {
+            ar: "نقش البقرة الباكية",
+            fr: "La Vache qui pleure",
+            en: "The Crying Cow",
+
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Gravures_rupestres_Vache_qui_pleure.jpg",
+
+            description: {
+                ar: "نقش صخري مشهور في منطقة جانت، يمثل بقرة منقوشة على الصخر ويعد شاهداً على الفن الصخري القديم في الصحراء.",
+                fr: "Une célèbre gravure rupestre de la région de Djanet représentant une vache et témoignant de l'art préhistorique saharien.",
+                en: "A famous rock engraving in the Djanet region depicting a cow and illustrating prehistoric Saharan art."
+            }
+        },
+
+        {
+            ar: "واحة جانت",
+            fr: "Oasis de Djanet",
+            en: "Djanet Oasis",
+
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Dajnet_Vally_at_the_desert.jpg",
+
+            description: {
+                ar: "واحة جميلة وسط الصحراء تضم أشجار النخيل والبساتين، وتشكل جزءاً مهماً من حياة سكان المنطقة.",
+                fr: "Une belle oasis au milieu du désert, avec des palmiers et des jardins qui jouent un rôle important dans la vie locale.",
+                en: "A beautiful oasis in the middle of the desert, with palm trees and gardens that play an important role in local life."
+            }
+        }
+
+    ],
+
+    hotels: [
+
+        {
+            ar: "فندق تينيري فيلاج",
+            fr: "Ténéré Village",
+            en: "Ténéré Village",
+
+            image: "https://voyage-en-algerie.com/wp-content/uploads/2024/03/tenere-village-1.jpg",
+
+            description: {
+                ar: "إقامة سياحية في منطقة إفري بجانت، تتميز بإطلالات على الصحراء وأجواء تقليدية مناسبة للزوار.",
+                fr: "Un hébergement touristique situé à Ifri, à Djanet, offrant des vues sur le désert et une ambiance traditionnelle.",
+                en: "A tourist accommodation in Ifri, Djanet, offering desert views and a traditional atmosphere."
+            },
+
+            link: "https://www.nreservi.com/en/hotel/tenere-village"
+        },
+
+        {
+            ar: "فندق زريبة",
+            fr: "Hôtel Zeriba",
+            en: "Zeriba Hotel",
+
+            image: "https://voyage-en-algerie.com/wp-content/uploads/2024/03/Hotel-Zeriba-Djanet-Sahara-1.jpg",
+
+            description: {
+                ar: "فندق في وسط مدينة جانت، يتميز بقربه من السوق والمرافق المحلية وبأجوائه المستوحاة من الثقافة الطوارقية.",
+                fr: "Un hôtel au centre de Djanet, proche du marché et des commerces, avec une ambiance inspirée de la culture touarègue.",
+                en: "A hotel in central Djanet, close to the market and local shops, with an atmosphere inspired by Tuareg culture."
+            }
+        },
+
+        {
+            ar: "فندق مغارة السفراء",
+            fr: "La Grotte des Ambassadeurs",
+            en: "The Ambassadors' Cave",
+
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/20180410_085108_HDR_AZELOUAZ_PALACE_DJANET.jpg",
+
+            description: {
+                ar: "إقامة سياحية في جانت، يمكن إضافتها ضمن خيارات الإقامة للزوار الراغبين في اكتشاف المنطقة.",
+                fr: "Un hébergement touristique à Djanet, parmi les options possibles pour découvrir la région.",
+                en: "A tourist accommodation in Djanet, among the options for visitors wishing to explore the region."
+            }
+        }
+
+    ]
+},
+
+};
+
+// الحصول على الولاية من الرابط
+const params = new URLSearchParams(window.location.search);
+const cityKey = params.get("city");
+const currentCity = citiesData[cityKey];
+
+// إنشاء رابط الخريطة
+function createMapLink(name, cityName) {
+    const query = encodeURIComponent(name + " " + cityName);
+    return "https://www.google.com/maps/search/?api=1&query=" + query;
+}
+
+// عرض معلومات الولاية
+function displayCity(language) {
+
+    if (!currentCity) {
+        document.getElementById("cityName").textContent =
+            translations[language].noCity;
+
+        document.getElementById("cityIntro").textContent =
+            translations[language].noInfo;
+
+        document.getElementById("cityDescription").textContent =
+            translations[language].noInfo;
+
+        document.getElementById("placesContainer").innerHTML = "";
+        document.getElementById("hotelsContainer").innerHTML = "";
+        return;
+    }
+
+    document.getElementById("cityName").textContent =
+        currentCity.name[language];
+
+    document.getElementById("cityIntro").textContent =
+        currentCity.intro[language];
+
+    document.getElementById("cityDescription").textContent =
+        currentCity.description[language];
+
+    // عرض الأماكن السياحية
+    const places = currentCity.places || [];
+
+    document.getElementById("placesContainer").innerHTML =
+        places.length > 0
+        ? places.map(place => {
+
+            const name = place[language] || place.ar;
+            const image = place.image || defaultPlaceImage;
+            const map = createMapLink(
+                name,
+                currentCity.name[language]
+            );
+
+            return `
+                <article class="place-card">
+                    <img
+                        src="${image}"
+                        alt="${name}"
+                        loading="lazy"
+                        onerror="this.onerror=null;this.src='${defaultPlaceImage}'"
+                    >
+
+                    <div class="place-info">
+                        <span class="place-type">
+                            ${translations[language].type}
+                        </span>
+
+                        <h3>${name}</h3>
+
+                        <p>${translations[language].activity}</p>
+
+                        <a class="map-button"
+                           href="${map}"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            📍 ${translations[language].map}
+                        </a>
+                    </div>
+                </article>
+            `;
+        }).join("")
+        : `<p class="empty-message">${translations[language].noPlaces}</p>`;
+
+    // عرض الفنادق وأماكن الإقامة
+    const hotels = currentCity.hotels || [];
+
+    document.getElementById("hotelsContainer").innerHTML =
+        hotels.length > 0
+        ? hotels.map(hotel => {
+
+            const name = hotel[language] || hotel.ar;
+            const image = hotel.image || defaultHotelImage;
+
+            const map = createMapLink(
+                name,
+                currentCity.name[language]
+            );
+
+            return `
+                <article class="hotel-card">
+                    <img
+                        src="${image}"
+                        alt="${name}"
+                        loading="lazy"
+                        onerror="this.onerror=null;this.src='${defaultHotelImage}'"
+                    >
+
+                    <div class="hotel-info">
+                        <h3>${name}</h3>
+
+                        <p>${translations[language].hotelType}</p>
+
+                        <a class="map-button"
+                           href="${map}"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            📍 ${translations[language].map}
+                        </a>
+                    </div>
+                </article>
+            `;
+        }).join("")
+        : `<p class="empty-message">${translations[language].noHotels}</p>`;
+}
+
+// تغيير اللغة
+function changeLanguage(language) {
+
+    if (!["ar", "fr", "en"].includes(language)) {
+        language = "ar";
+    }
+
+    document.documentElement.lang = language;
+
+    document.documentElement.dir =
+        language === "ar" ? "rtl" : "ltr";
+
+    document.body.dir = document.documentElement.dir;
+
+    document.getElementById("backButton").textContent =
+        translations[language].back;
+
+    document.getElementById("aboutTitle").textContent =
+        translations[language].about;
+
+    document.getElementById("placesTitle").textContent =
+        translations[language].places;
+
+    document.getElementById("hotelsTitle").textContent =
+        translations[language].hotels;
+
+    document.getElementById("footerText").textContent =
+        translations[language].footer;
+
+    document.getElementById("language").value = language;
+
+    try {
+        localStorage.setItem("siteLanguage", language);
+    } catch (error) {
+        // مواصلة العمل حتى إذا كان التخزين المحلي غير متاح
+    }
+
+    displayCity(language);
+}
+
+// اختيار اللغة
+document.getElementById("language").addEventListener("change", function() {
+    changeLanguage(this.value);
+});
+
+// اللغة عند فتح الصفحة
+let savedLanguage = "ar";
+
+try {
+    savedLanguage = localStorage.getItem("siteLanguage") || "ar";
+} catch (error) {
+    savedLanguage = "ar";
+}
+
+changeLanguage(savedLanguage);
+
+</script>
+
+</body>
+</html>

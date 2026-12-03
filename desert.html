@@ -1,0 +1,905 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wajhati DZ - السياحة الصحراوية</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --sand: #e5c89b;
+    --gold: #c98245;
+    --terracotta: #a95736;
+    --brown: #68432f;
+    --dark: #38291f;
+    --cream: #faf4e9;
+    --green: #526b50;
+    --white: #fff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    line-height: 1.8;
+}
+
+/* HEADER */
+
+header {
+    min-height: 78px;
+    background: white;
+    padding: 12px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 3px 15px rgba(0,0,0,.07);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    color: var(--brown);
+    direction: ltr;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+nav {
+    display: flex;
+    gap: 27px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: var(--brown);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+/* HERO */
+
+.hero {
+    min-height: 510px;
+    background:
+    linear-gradient(rgba(45,29,18,.48), rgba(45,29,18,.66)),
+  url("https://commons.wikimedia.org/wiki/Special:FilePath/Grand_Erg_Occidental_01.jpg")
+    center/cover no-repeat;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 45px 20px;
+    color: white;
+}
+
+.hero-content {
+    max-width: 800px;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 6vw, 58px);
+    margin-bottom: 18px;
+    font-weight: 800;
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 2;
+    color: #fff4e5;
+    margin-bottom: 28px;
+}
+
+.hero a {
+    display: inline-block;
+    background: var(--gold);
+    color: white;
+    text-decoration: none;
+    padding: 13px 32px;
+    border-radius: 30px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.hero a:hover {
+    background: white;
+    color: var(--brown);
+}
+
+/* GENERAL */
+
+section {
+    padding: 70px 8%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 38px;
+}
+
+.section-title h2 {
+    color: var(--brown);
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.line {
+    width: 65px;
+    height: 4px;
+    background: var(--gold);
+    border-radius: 5px;
+    margin: 0 auto 16px;
+}
+
+.section-title p {
+    color: #827363;
+    max-width: 720px;
+    margin: auto;
+    font-size: 15px;
+}
+
+/* INTRODUCTION */
+
+.intro {
+    background: white;
+}
+
+.intro-content {
+    max-width: 950px;
+    margin: auto;
+    text-align: center;
+}
+
+.intro-content p {
+    color: #68594c;
+    font-size: 16px;
+    line-height: 2.2;
+}
+
+/* DESERT LANDSCAPES */
+
+.landscapes {
+    background: #f1e3cc;
+}
+
+.landscape-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.landscape {
+    background: white;
+    padding: 30px 20px;
+    border-radius: 15px;
+    text-align: center;
+    border-bottom: 4px solid var(--gold);
+    transition: .3s;
+}
+
+.landscape:hover {
+    transform: translateY(-6px);
+}
+
+.symbol {
+    font-size: 37px;
+    margin-bottom: 12px;
+}
+
+.landscape h3 {
+    color: var(--brown);
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.landscape p {
+    color: #827363;
+    font-size: 14px;
+}
+
+/* ACTIVITIES */
+
+.activities {
+    background: white;
+}
+
+.activity-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.activity {
+    background: #f7eddd;
+    border-radius: 14px;
+    padding: 26px 15px;
+    text-align: center;
+    transition: .3s;
+}
+
+.activity:hover {
+    background: #f0dfc4;
+    transform: translateY(-5px);
+}
+
+.activity span {
+    font-size: 33px;
+}
+
+.activity h3 {
+    color: var(--brown);
+    font-size: 17px;
+    margin-top: 10px;
+}
+
+.activity p {
+    font-size: 13px;
+    color: #827363;
+    margin-top: 7px;
+}
+/* CULTURE */
+
+.culture {
+    background: #f1e3cc;
+}
+
+.culture-content {
+    max-width: 950px;
+    margin: auto;
+    text-align: center;
+}
+
+.culture-content p {
+    color: #68594c;
+    font-size: 16px;
+    line-height: 2.2;
+}
+
+/* DESTINATIONS */
+
+.gallery {
+    background: white;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.place {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 6px 22px rgba(80,52,30,.12);
+    transition: .3s;
+}
+
+.place:hover {
+    transform: translateY(-7px);
+}
+
+.place img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+}
+
+.place-content {
+    padding: 18px;
+    text-align: center;
+}
+
+.place h3 {
+    color: var(--brown);
+    font-size: 20px;
+    margin-bottom: 7px;
+}
+
+.place p {
+    color: #827363;
+    font-size: 13px;
+}
+
+/* CONCLUSION */
+
+.conclusion {
+    background: var(--brown);
+    color: white;
+    text-align: center;
+}
+
+.conclusion h2 {
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.conclusion p {
+    max-width: 750px;
+    margin: auto;
+    color: #f2e3d0;
+    line-height: 2.1;
+}
+
+footer {
+    background: var(--dark);
+    color: #e9d9c5;
+    text-align: center;
+    padding: 23px;
+    font-size: 13px;
+}
+
+footer span {
+    color: var(--gold);
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 900px) {
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .activity-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .landscape-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 14px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    section {
+        padding: 48px 5%;
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        min-height: 390px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Wajhati <span>DZ</span></div>
+
+    <nav>
+        <a href="index.html" data-i18n="home">الرئيسية</a>
+        <a href="#about" data-i18n="aboutLink">عن الصحراء</a>
+        <a href="#activities" data-i18n="activitiesLink">الأنشطة</a>
+        <a href="#gallery" data-i18n="galleryLink">الوجهات</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+
+<div class="hero">
+    <div class="hero-content">
+        <h1 data-i18n="heroTitle">السياحة الصحراوية في الجزائر</h1>
+
+        <p data-i18n="heroText">
+            اكتشف سحر الصحراء الجزائرية، حيث تمتد الكثبان الذهبية
+            وتروي الواحات والجبال الصخرية حكايات الطبيعة والتاريخ.
+        </p>
+
+        <a href="#about" data-i18n="heroButton">
+            اكتشف الصحراء
+        </a>
+    </div>
+</div>
+
+<!-- INTRO -->
+
+<section class="intro" id="about">
+
+    <div class="section-title">
+        <h2 data-i18n="introTitle">الصحراء الجزائرية... عالم من الجمال</h2>
+        <div class="line"></div>
+    </div>
+
+    <div class="intro-content">
+        <p data-i18n="introText">
+            تشكل الصحراء جزءاً كبيراً من مساحة الجزائر،
+            وتتميز بتنوع طبيعي وثقافي فريد. فهي تضم الكثبان
+            الرملية الذهبية، والجبال الصخرية الشاهقة، والواحات
+            الخضراء، والقصور القديمة. كما تحتفظ المنطقة
+            بتراث غني يعكس تاريخ سكان الصحراء وعاداتهم
+            وتقاليدهم التي توارثتها الأجيال.
+        </p>
+    </div>
+
+</section>
+
+<!-- LANDSCAPES -->
+
+<section class="landscapes">
+
+    <div class="section-title">
+        <h2 data-i18n="landTitle">تنوع الطبيعة الصحراوية</h2>
+        <div class="line"></div>
+        <p data-i18n="landIntro">
+            الصحراء ليست مجرد رمال، بل فضاء طبيعي متنوع.
+        </p>
+    </div>
+
+    <div class="landscape-grid">
+
+        <div class="landscape">
+            <div class="symbol">🏜️</div>
+            <h3 data-i18n="dunesTitle">الكثبان الرملية</h3>
+            <p data-i18n="dunesText">
+                مساحات واسعة من الرمال الذهبية التي تتغير
+                ألوانها مع ضوء الشمس.
+            </p>
+        </div>
+<div class="landscape">
+            <div class="symbol">⛰️</div>
+            <h3 data-i18n="mountainsTitle">الجبال والتكوينات الصخرية</h3>
+            <p data-i18n="mountainsText">
+                مناظر صخرية مدهشة تشكلت عبر آلاف السنين،
+                خاصة في منطقة الطاسيلي والهقار.
+            </p>
+        </div>
+
+        <div class="landscape">
+            <div class="symbol">🌴</div>
+            <h3 data-i18n="oasisTitle">الواحات</h3>
+            <p data-i18n="oasisText">
+                مساحات خضراء وسط الصحراء، تشتهر بأشجار
+                النخيل والقصور التقليدية.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ACTIVITIES -->
+
+<section class="activities" id="activities">
+
+    <div class="section-title">
+        <h2 data-i18n="activityTitle">تجارب صحراوية مميزة</h2>
+        <div class="line"></div>
+        <p data-i18n="activityIntro">
+            اكتشف جوانب مختلفة من الحياة والطبيعة الصحراوية.
+        </p>
+    </div>
+
+    <div class="activity-grid">
+
+        <div class="activity">
+            <span>🐪</span>
+            <h3 data-i18n="camelTitle">التعرف على حياة الجمال</h3>
+            <p data-i18n="camelText">
+                اكتشاف مكانة الجمل في حياة سكان الصحراء وتراثهم.
+            </p>
+        </div>
+
+        <div class="activity">
+            <span>📷</span>
+            <h3 data-i18n="photoTitle">التصوير الطبيعي</h3>
+            <p data-i18n="photoText">
+                توثيق جمال الكثبان والمناظر الصخرية والواحات.
+            </p>
+        </div>
+
+        <div class="activity">
+            <span>🏛️</span>
+            <h3 data-i18n="heritageTitle">اكتشاف التراث</h3>
+            <p data-i18n="heritageText">
+                زيارة القصور القديمة والتعرف على تاريخ المنطقة.
+            </p>
+        </div>
+
+        <div class="activity">
+            <span>🌌</span>
+            <h3 data-i18n="starsTitle">مشاهدة النجوم</h3>
+            <p data-i18n="starsText">
+                الاستمتاع بجمال السماء الصحراوية وصفائها ليلاً.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CULTURE -->
+
+<section class="culture">
+
+    <div class="section-title">
+        <h2 data-i18n="cultureTitle">الثقافة والحياة الصحراوية</h2>
+        <div class="line"></div>
+    </div>
+
+    <div class="culture-content">
+        <p data-i18n="cultureText">
+            تتميز الصحراء الجزائرية بتراث ثقافي غني ومتنوع،
+            حيث تشتهر مناطقها بالضيافة وكرم الاستقبال،
+            وبالعادات والتقاليد المرتبطة بالحياة الصحراوية.
+            ويحتل الشاي مكانة خاصة في المجالس التقليدية،
+            كما تعكس الملابس والحرف اليدوية والموسيقى
+            المحلية هوية سكان الجنوب. وتشتهر بعض المناطق
+            أيضاً بالقصور القديمة والعمارة الطينية التي
+            تعبر عن قدرة الإنسان على التكيف مع البيئة الصحراوية.
+        </p>
+    </div>
+
+</section>
+
+<!-- DESTINATIONS -->
+
+<section class="gallery" id="gallery">
+
+    <div class="section-title">
+        <h2 data-i18n="galleryTitle">وجهات صحراوية جزائرية</h2>
+        <div class="line"></div>
+        <p data-i18n="galleryIntro">
+            أمثلة من مناطق صحراوية مختلفة، لكل واحدة منها
+            مناظرها وتراثها الخاص.
+        </p>
+    </div>
+
+    <div class="gallery-grid">
+
+        <div class="place">
+            <img
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/Djanet_Tassilli_%28Algeria%29.jpg"
+            alt="جانت والطاسيلي"
+            loading="lazy">
+            <div class="place-content">
+                <h3 data-i18n="djanet">جانت</h3>
+                <p data-i18n="djanetText">
+                    بوابة اكتشاف الطاسيلي ناجر ومناظره الصخرية.
+                </p>
+            </div>
+        </div>
+
+        <div class="place">
+            <img
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/Taghit_-_Bechar.jpg"
+            alt="تاغيت بشار"
+            loading="lazy">
+            <div class="place-content">
+                <h3 data-i18n="taghit">تاغيت</h3>
+                <p data-i18n="taghitText">
+                    كثبان رملية وواحات وقصور تقليدية.
+                </p>
+            </div>
+        </div>
+<div class="place">
+            <img
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/Timimoun.jpg"
+            alt="تيميمون"
+            loading="lazy">
+            <div class="place-content">
+                <h3 data-i18n="timimoun">تيميمون</h3>
+                <p data-i18n="timimounText">
+                    الواحات والعمارة الصحراوية ذات اللون الأحمر.
+                </p>
+            </div>
+        </div>
+
+        <div class="place">
+            <img
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/Mzab_Gharda%C3%AFa.jpg"
+            alt="وادي مزاب غرداية"
+            loading="lazy">
+            <div class="place-content">
+                <h3 data-i18n="ghardaia">غرداية</h3>
+                <p data-i18n="ghardaiaText">
+                    وادي مزاب والقصور والعمارة التقليدية.
+                </p>
+            </div>
+        </div>
+
+        <div class="place">
+            <img
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/Tikoubaouine.jpg"
+            alt="تيكوباويين في الطاسيلي"
+            loading="lazy">
+            <div class="place-content">
+                <h3 data-i18n="tassili">الطاسيلي ناجر</h3>
+                <p data-i18n="tassiliText">
+                    تشكيلات صخرية ونقوش تعود إلى عصور قديمة.
+                </p>
+            </div>
+        </div>
+
+        <div class="place">
+            <img
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/Taghit1.JPG"
+            alt="كثبان تاغيت"
+            loading="lazy">
+            <div class="place-content">
+                <h3 data-i18n="bechar">بشار</h3>
+                <p data-i18n="becharText">
+                    مناظر صحراوية وكثبان رملية واسعة.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CONCLUSION -->
+
+<section class="conclusion">
+
+    <h2 data-i18n="endTitle">
+        الصحراء الجزائرية... سحر لا يشبه غيره
+    </h2>
+
+    <p data-i18n="endText">
+        السياحة الصحراوية تجربة لا تقتصر على اكتشاف
+        المناظر الطبيعية، بل تمنح الزائر فرصة للتعرف
+        على تاريخ الجنوب الجزائري وثقافته وتقاليده.
+    </p>
+
+</section>
+
+<footer>
+    <p>
+        © 2026 <span>Wajhati DZ</span> —
+        <span data-i18n="footer">اكتشف جمال الجزائر</span>
+    </p>
+</footer>
+
+<!-- LANGUAGE SYSTEM -->
+
+<script>
+
+const translations = {
+
+ar: {
+home:"الرئيسية",
+aboutLink:"عن الصحراء",
+activitiesLink:"الأنشطة",
+galleryLink:"الوجهات",
+
+heroTitle:"السياحة الصحراوية في الجزائر",
+heroText:"اكتشف سحر الصحراء الجزائرية، حيث تمتد الكثبان الذهبية وتروي الواحات والجبال الصخرية حكايات الطبيعة والتاريخ.",
+heroButton:"اكتشف الصحراء",
+
+introTitle:"الصحراء الجزائرية... عالم من الجمال",
+introText:"تشكل الصحراء جزءاً كبيراً من مساحة الجزائر، وتتميز بتنوع طبيعي وثقافي فريد. فهي تضم الكثبان الرملية الذهبية، والجبال الصخرية الشاهقة، والواحات الخضراء، والقصور القديمة. كما تحتفظ المنطقة بتراث غني يعكس تاريخ سكان الصحراء وعاداتهم وتقاليدهم التي توارثتها الأجيال.",
+
+landTitle:"تنوع الطبيعة الصحراوية",
+landIntro:"الصحراء ليست مجرد رمال، بل فضاء طبيعي متنوع.",
+dunesTitle:"الكثبان الرملية",
+dunesText:"مساحات واسعة من الرمال الذهبية التي تتغير ألوانها مع ضوء الشمس.",
+mountainsTitle:"الجبال والتكوينات الصخرية",
+mountainsText:"مناظر صخرية مدهشة تشكلت عبر آلاف السنين، خاصة في منطقة الطاسيلي والهقار.",
+oasisTitle:"الواحات",
+oasisText:"مساحات خضراء وسط الصحراء، تشتهر بأشجار النخيل والقصور التقليدية.",
+
+activityTitle:"تجارب صحراوية مميزة",
+activityIntro:"اكتشف جوانب مختلفة من الحياة والطبيعة الصحراوية.",
+camelTitle:"التعرف على حياة الجمال",
+camelText:"اكتشاف مكانة الجمل في حياة سكان الصحراء وتراثهم.",
+photoTitle:"التصوير الطبيعي",
+photoText:"توثيق جمال الكثبان والمناظر الصخرية والواحات.",
+heritageTitle:"اكتشاف التراث",
+heritageText:"زيارة القصور القديمة والتعرف على تاريخ المنطقة.",
+starsTitle:"مشاهدة النجوم",
+starsText:"الاستمتاع بجمال السماء الصحراوية وصفائها ليلاً.",
+cultureTitle:"الثقافة والحياة الصحراوية",
+cultureText:"تتميز الصحراء الجزائرية بتراث ثقافي غني ومتنوع، حيث تشتهر مناطقها بالضيافة وكرم الاستقبال، وبالعادات والتقاليد المرتبطة بالحياة الصحراوية. ويحتل الشاي مكانة خاصة في المجالس التقليدية، كما تعكس الملابس والحرف اليدوية والموسيقى المحلية هوية سكان الجنوب. وتشتهر بعض المناطق أيضاً بالقصور القديمة والعمارة الطينية التي تعبر عن قدرة الإنسان على التكيف مع البيئة الصحراوية.",
+
+galleryTitle:"وجهات صحراوية جزائرية",
+galleryIntro:"أمثلة من مناطق صحراوية مختلفة، لكل واحدة منها مناظرها وتراثها الخاص.",
+
+djanet:"جانت",
+djanetText:"بوابة اكتشاف الطاسيلي ناجر ومناظره الصخرية.",
+taghit:"تاغيت",
+taghitText:"كثبان رملية وواحات وقصور تقليدية.",
+timimoun:"تيميمون",
+timimounText:"الواحات والعمارة الصحراوية ذات اللون الأحمر.",
+ghardaia:"غرداية",
+ghardaiaText:"وادي مزاب والقصور والعمارة التقليدية.",
+tassili:"الطاسيلي ناجر",
+tassiliText:"تشكيلات صخرية ونقوش تعود إلى عصور قديمة.",
+bechar:"بشار",
+becharText:"مناظر صحراوية وكثبان رملية واسعة.",
+
+endTitle:"الصحراء الجزائرية... سحر لا يشبه غيره",
+endText:"السياحة الصحراوية تجربة لا تقتصر على اكتشاف المناظر الطبيعية، بل تمنح الزائر فرصة للتعرف على تاريخ الجنوب الجزائري وثقافته وتقاليده.",
+footer:"اكتشف جمال الجزائر"
+},
+
+fr: {
+home:"Accueil",
+aboutLink:"Le désert",
+activitiesLink:"Activités",
+galleryLink:"Destinations",
+
+heroTitle:"Le tourisme saharien en Algérie",
+heroText:"Découvrez le charme du Sahara algérien, ses dunes dorées, ses oasis et ses montagnes rocheuses qui racontent l'histoire de la nature.",
+heroButton:"Découvrir le désert",
+
+introTitle:"Le Sahara algérien... un monde de beauté",
+introText:"Le désert occupe une grande partie du territoire algérien et se distingue par sa diversité naturelle et culturelle. Il abrite des dunes dorées, de hautes montagnes rocheuses, des oasis verdoyantes et d'anciens ksour. Cette région préserve également un patrimoine riche qui reflète l'histoire, les coutumes et les traditions de ses habitants.",
+
+landTitle:"La diversité des paysages sahariens",
+landIntro:"Le désert n'est pas seulement du sable, c'est un espace naturel varié.",
+dunesTitle:"Les dunes de sable",
+dunesText:"De vastes étendues de sable doré dont les couleurs changent avec la lumière du soleil.",
+mountainsTitle:"Montagnes et formations rocheuses",
+mountainsText:"Des paysages rocheux impressionnants façonnés au fil des millénaires, notamment au Tassili et au Hoggar.",
+oasisTitle:"Les oasis",
+oasisText:"Des espaces verts au milieu du désert, connus pour leurs palmiers et leurs ksour traditionnels.",
+
+activityTitle:"Des expériences sahariennes",
+activityIntro:"Découvrez différentes facettes de la vie et de la nature du désert.",
+camelTitle:"La vie des chameaux",
+camelText:"Découvrir la place du chameau dans la vie et le patrimoine des habitants du Sahara.",
+photoTitle:"Photographie de nature",
+photoText:"Immortaliser la beauté des dunes, des rochers et des oasis.",
+heritageTitle:"Découverte du patrimoine",
+heritageText:"Visiter les anciens ksour et découvrir l'histoire de la région.",
+starsTitle:"Observation des étoiles",
+starsText:"Profiter de la beauté et de la clarté du ciel saharien pendant la nuit.",
+
+cultureTitle:"Culture et vie sahariennes",
+cultureText:"Le Sahara algérien possède un patrimoine culturel riche et varié. Ses régions sont réputées pour l'hospitalité et les traditions liées à la vie saharienne. Le thé occupe une place particulière dans les rencontres traditionnelles. Les vêtements, l'artisanat et la musique locale reflètent l'identité des habitants du Sud. Certaines régions sont également connues pour leurs anciens ksour et leur architecture en terre, adaptée à l'environnement désertique.",
+
+galleryTitle:"Destinations sahariennes algériennes",
+galleryIntro:"Quelques exemples de régions sahariennes, chacune avec ses paysages et son patrimoine.",
+djanet:"Djanet",
+djanetText:"Une porte d'entrée vers le Tassili n'Ajjer et ses paysages rocheux.",
+taghit:"Taghit",
+taghitText:"Dunes de sable, oasis et ksour traditionnels.",
+timimoun:"Timimoun",
+timimounText:"Oasis et architecture saharienne aux tons rouges.",
+ghardaia:"Ghardaïa",
+ghardaiaText:"La vallée du M'Zab, ses ksour et son architecture traditionnelle.",
+tassili:"Tassili n'Ajjer",
+tassiliText:"Formations rocheuses et gravures anciennes.",
+bechar:"Béchar",
+becharText:"Paysages désertiques et vastes dunes de sable.",
+
+endTitle:"Le Sahara algérien... une beauté unique",
+endText:"Le tourisme saharien ne se limite pas à la découverte des paysages naturels. Il permet aussi de découvrir l'histoire, la culture et les traditions du Sud algérien.",
+footer:"Découvrez la beauté de l'Algérie"
+},
+
+en: {
+home:"Home",
+aboutLink:"About the desert",
+activitiesLink:"Activities",
+galleryLink:"Destinations",
+
+heroTitle:"Desert Tourism in Algeria",
+heroText:"Discover the charm of the Algerian Sahara, where golden dunes, oases and rocky mountains tell stories of nature and history.",
+heroButton:"Discover the desert",
+
+introTitle:"The Algerian Sahara... a world of beauty",
+introText:"The desert covers a large part of Algeria and is known for its unique natural and cultural diversity. It includes golden sand dunes, high rocky mountains, green oases and ancient ksour. The region also preserves a rich heritage reflecting the history, customs and traditions of its inhabitants.",
+
+landTitle:"The diversity of desert landscapes",
+landIntro:"The desert is more than sand; it is a diverse natural environment.",
+dunesTitle:"Sand dunes",
+dunesText:"Vast stretches of golden sand whose colors change with the sunlight.",
+mountainsTitle:"Mountains and rock formations",
+mountainsText:"Impressive rocky landscapes shaped over thousands of years, especially in Tassili and the Hoggar region.",
+oasisTitle:"Oases",
+oasisText:"Green spaces in the middle of the desert, known for their palm trees and traditional ksour.",
+
+activityTitle:"Unique desert experiences",
+activityIntro:"Discover different aspects of desert life and nature.",
+camelTitle:"Camel heritage",
+camelText:"Discover the importance of camels in the life and heritage of Sahara communities.",
+photoTitle:"Nature photography",
+photoText:"Capture the beauty of dunes, rocky landscapes and oases.",
+heritageTitle:"Heritage discovery",
+heritageText:"Visit ancient ksour and learn about the history of the region.",
+starsTitle:"Stargazing",
+starsText:"Enjoy the beauty and clarity of the desert night sky.",
+
+cultureTitle:"Desert culture and life",
+cultureText:"The Algerian Sahara has a rich and diverse cultural heritage. Its regions are known for hospitality and traditions connected to desert life. Tea has a special place in traditional gatherings, while clothing, handicrafts and local music reflect the identity of southern communities. Some areas are also known for ancient ksour and earthen architecture adapted to the desert environment.",
+
+galleryTitle:"Algerian desert destinations",
+galleryIntro:"Examples of different desert regions, each with its own landscapes and heritage.",
+
+djanet:"Djanet",
+djanetText:"A gateway to Tassili n'Ajjer and its rocky landscapes.",
+taghit:"Taghit",
+taghitText:"Sand dunes, oases and traditional ksour.",
+timimoun:"Timimoun",
+timimounText:"Oases and red-toned desert architecture.",
+ghardaia:"Ghardaia",
+ghardaiaText:"The M'Zab Valley, its ksour and traditional architecture.",
+tassili:"Tassili n'Ajjer",
+tassiliText:"Rock formations and ancient engravings.",
+bechar:"Bechar",
+becharText:"Desert landscapes and wide sand dunes.",
+
+endTitle:"The Algerian Sahara... a unique beauty",
+endText:"Desert tourism is not only about discovering natural landscapes. It is also an opportunity to explore the history, culture and traditions of southern Algeria.",
+footer:"Discover the beauty of Algeria"
+}
+
+};
+
+function applyLanguage() {
+
+    let lang = localStorage.getItem("siteLanguage") || "ar";
+
+    if (!translations[lang]) {
+        lang = "ar";
+    }
+document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+
+    document.querySelectorAll("[data-i18n]").forEach(element => {
+
+        const key = element.getAttribute("data-i18n");
+
+        if (translations[lang][key]) {
+            element.textContent = translations[lang][key];
+        }
+
+    });
+
+}
+
+applyLanguage();
+
+</script>
+
+</body>
+</html>

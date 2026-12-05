@@ -63,15 +63,21 @@ select {
     font-size: 15px;
 }
 
-.hero {
-    min-height: 330px;
-    background: linear-gradient(120deg, #164d3b, #3c9670);
+
+   .hero {
+    width: 100%;
+    height: 500px;
+
+    background-image: url("images/alger2.jpg");
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
-    color: white;
-    padding: 40px 20px;
+    color: rgba(255, 253, 253, 0.979);
 }
 
 .hero-content {
@@ -79,12 +85,12 @@ select {
 }
 
 .hero h1 {
-    font-size: 45px;
+    font-size: 95px;
     margin-bottom: 18px;
 }
 
 .hero p {
-    font-size: 19px;
+    font-size: 20px;
     line-height: 1.8;
 }
 
@@ -329,11 +335,14 @@ const citiesData = {
             ar: "الجزائر العاصمة",
             fr: "Alger",
             en: "Algiers"
+           
         },
+       
         intro: {
             ar: "اكتشفي العاصمة الجزائرية وجمالها بين البحر والتاريخ.",
             fr: "Découvrez Alger, entre mer et histoire.",
             en: "Discover Algiers, between sea and history."
+            
         },
         description: {
             ar: "الجزائر العاصمة هي عاصمة البلاد، تتميز بموقعها الساحلي ومعالمها التاريخية وأحيائها العريقة.",
@@ -1516,10 +1525,28 @@ djanet: {
 };
 
 // الحصول على الولاية من الرابط
+// الحصول على الولاية من الرابط
 const params = new URLSearchParams(window.location.search);
 const cityKey = params.get("city");
 const currentCity = citiesData[cityKey];
 
+// صور Hero الخاصة بكل ولاية
+const heroImages = {
+    algiers: "images/alger3.jpg",
+    oran: "images/oran1.jpg",
+    constantine: "images/constantine.jpg",
+    tlemcen: "images/tlemcen.jpg",
+    ghardaia: "images/ghardaia.jpg",
+    djanet: "images/djanet.jpg"
+};
+
+// تغيير صورة Hero تلقائياً
+const hero = document.querySelector(".hero");
+
+if (hero && heroImages[cityKey]) {
+    hero.style.backgroundImage =
+        `linear-gradient(rgba(0,0,0,0.30), rgba(0,0,0,0.30)), url("${heroImages[cityKey]}")`;
+}
 // إنشاء رابط الخريطة
 function createMapLink(name, cityName) {
     const query = encodeURIComponent(name + " " + cityName);
